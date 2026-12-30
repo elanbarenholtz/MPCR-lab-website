@@ -32,6 +32,17 @@ Quantum annealers such as D-Wave's program an Ising Hamiltonian, a network of in
 - **Quantum annealing in hard inference:** in binary compressed sensing, is there a regime (the *relaxation gap*) where annealing recovers signals that classical solvers, including Bayes-optimal message passing, miss?
 - **Hardware as a physical system:** how do memory and hysteresis in disordered Ising networks show up on the annealer, compared with classical dynamics?
 
+## Optimization as a Commercial Tool
+
+The Ising models studied here are the mathematical form of many everyday business decisions. Any problem that is a choice among yes-or-no options under costs and constraints can be written as a QUBO (quadratic unconstrained binary optimization) model and run on a quantum annealer, a hybrid quantum-classical solver or a classical heuristic. Typical examples include:
+
+- **Logistics and routing:** delivery routes, fleet dispatch, evacuation and traffic flow
+- **Scheduling:** staff rosters, production lines, appointments and shared facilities
+- **Resource allocation:** budgets, power, inventory and supply-chain capacity under competing demands
+- **Selection problems:** portfolio construction, facility siting and choosing the most informative features for machine-learning models
+
+Our research also yields practical lessons for these uses: which problems suit current quantum hardware, how to formulate and embed them, and how to benchmark honestly against strong classical methods, so that organizations can tell when quantum optimization adds value and when a classical solver is the better choice. The same workflow, from problem formulation to QUBO to benchmarking across solvers, is what the high school fellows below applied to evacuation routing, emergency power allocation and EEG feature selection.
+
 ## Approach
 
 Structured random-field Ising instances with exactly certified ground states, pre-registered predictions, replication on several D-Wave processors, and comparison against simulated annealing and other classical baselines. The work is part of the lab's broader [D-Wave Quantum Computing](/projects/D-Wave-Quantum-Computing/) effort.
