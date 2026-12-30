@@ -48,10 +48,10 @@ permalink: /publications/
       {% if pub.venue %}<em>{{ pub.venue }}</em>{% endif %}
       {% if pub.year %} ({{ pub.year }}){% endif %}
     </div>
-    {% if pub.doi or pub.url or pub.pdf_url %}
+    {% if pub.doi or pub.link or pub.pdf_url %}
     <div class="uk-margin-small-top">
       {% if pub.doi %}<a href="https://doi.org/{{ pub.doi }}" class="uk-button uk-button-text uk-margin-small-right" target="_blank">DOI</a>{% endif %}
-      {% if pub.url %}<a href="{{ pub.url }}" class="uk-button uk-button-text uk-margin-small-right" target="_blank">Link</a>{% endif %}
+      {% if pub.link %}<a href="{{ pub.link }}" class="uk-button uk-button-text uk-margin-small-right" target="_blank">Link</a>{% endif %}
       {% if pub.pdf_url %}<a href="{{ pub.pdf_url }}" class="uk-button uk-button-text" target="_blank">PDF</a>{% endif %}
     </div>
     {% endif %}

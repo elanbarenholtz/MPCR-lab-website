@@ -35,7 +35,7 @@ layout: default
         {% endif %}
 
         {% comment %} Action buttons {% endcomment %}
-        {% if page.doi or page.url or page.pdf_url %}
+        {% if page.doi or page.link or page.pdf_url %}
         <div class="uk-flex uk-flex-center uk-margin-medium-bottom" data-uk-grid>
             {% if page.doi %}
             <div>
@@ -44,9 +44,9 @@ layout: default
                 </a>
             </div>
             {% endif %}
-            {% if page.url %}
+            {% if page.link %}
             <div>
-                <a href="{{ page.url }}" class="uk-button uk-button-default uk-button-small" target="_blank">
+                <a href="{{ page.link }}" class="uk-button uk-button-default uk-button-small" target="_blank">
                     <span data-uk-icon="icon: world"></span> Link
                 </a>
             </div>

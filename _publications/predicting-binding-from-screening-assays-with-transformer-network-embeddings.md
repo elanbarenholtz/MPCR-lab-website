@@ -10,6 +10,7 @@ authors:
 publication_type: journal
 title: Predicting binding from screening assays with transformer network embeddings
 url: https://doi.org/10.1021/acs.jcim.9b01212
+link: https://doi.org/10.1021/acs.jcim.9b01212
 venue: Journal of Chemical Information and Modeling
 year: 2020
 ---
