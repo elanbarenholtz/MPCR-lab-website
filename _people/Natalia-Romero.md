@@ -14,6 +14,9 @@ instagram: ''
 linkedin: https://www.linkedin.com/in/romeronatalia/
 project_slugs:
 - AIClassroom
+- Ising-Models-on-Quantum-Hardware
+- Opinion-Dynamics
+- Ancient-Civilizations-Sparse-Data
 research_interests:
 - Quantum Annealing
 - Complex Social Systems
