@@ -13,7 +13,6 @@ image: /uploads/avatars/Natalia-Romero.jpg
 instagram: ''
 linkedin: https://www.linkedin.com/in/romeronatalia/
 project_slugs:
-- AIClassroom
 - Ising-Models-on-Quantum-Hardware
 - Opinion-Dynamics
 - Ancient-Civilizations-Sparse-Data
