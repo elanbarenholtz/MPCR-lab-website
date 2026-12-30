@@ -221,7 +221,7 @@ layout: default
 
 {% comment %} ── Team Members Section ── {% endcomment %}
 {% assign all_members = page.members %}
-{% assign leader = page.project_leader %}
+{% assign leader = page.project_leader %}{% if leader == "" %}{% assign leader = nil %}{% endif %}
 {% assign collabs = page.collaborators %}
 {% assign has_team = false %}
 {% if leader or all_members.size > 0 or collabs.size > 0 %}

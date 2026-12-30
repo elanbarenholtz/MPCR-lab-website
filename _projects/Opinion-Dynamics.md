@@ -6,8 +6,9 @@ email: ''
 github: ''
 instagram: ''
 linkedin: ''
-members: []
-project_leader: Natalia-Romero
+members:
+- Natalia-Romero
+project_leader: ''
 room: ''
 twitter: ''
 vimeo: ''
