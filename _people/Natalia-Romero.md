@@ -15,6 +15,7 @@ linkedin: https://www.linkedin.com/in/romeronatalia/
 project_slugs:
 - AIClassroom
 research_interests:
+- Quantum Annealing
 - Complex Social Systems
 - Learning Analytics
 - Ancient Civilizations
@@ -44,6 +45,7 @@ Boca Raton, FL 33431-0991
 * B.S., Ciencias Fisicas, Universidad de Buenos Aires, Argentina
 
 # Research Interests
+* Quantum Annealing
 * Complex Social Systems
 * Learning Analytics
 * Ancient Civilizations
