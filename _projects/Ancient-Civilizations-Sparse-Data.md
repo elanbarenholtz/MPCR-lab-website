@@ -15,7 +15,6 @@ vimeo: ''
 website: ''
 youtube: ''
 description: "Fragmentary records from ancient civilizations, such as Babylonian commodity prices, analyzed as complex systems: scaling, correlations and statistical structure recovered from sparse, gap-filled data."
-image: /uploads/project-cards/Ancient-Civilizations-Sparse-Data.jpg
 tags:
 - complex systems
 - ancient civilizations

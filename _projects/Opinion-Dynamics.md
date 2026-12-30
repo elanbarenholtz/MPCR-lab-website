@@ -15,7 +15,6 @@ vimeo: ''
 website: ''
 youtube: ''
 description: "Political polarization and misinformation modeled as frustrated random-field Ising systems: individual convictions compete with social pressure on networks with both friendly and antagonistic ties."
-image: /uploads/project-cards/Opinion-Dynamics.jpg
 tags:
 - opinion dynamics
 - complex systems

@@ -14,7 +14,6 @@ vimeo: ''
 website: ''
 youtube: ''
 description: "Disordered Ising models run on D-Wave quantum annealers: when and why the hardware finds (or misses) the ground state, and where annealing helps in hard inference problems such as binary compressed sensing."
-image: /uploads/project-cards/Ising-Models-on-Quantum-Hardware.jpg
 tags:
 - quantum computing
 - quantum annealing
