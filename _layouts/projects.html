@@ -180,7 +180,7 @@ layout: default
     {% assign sorted_proj_pubs = proj_pubs | sort: "year" | reverse %}
     {% for pub in sorted_proj_pubs %}
     <li>
-      <a href="{{ pub.url | relative_url }}">{{ pub.title }}</a>
+      {% assign ext = pub.pdf_url | default: pub.link %}{% if ext == nil or ext == "" %}{% if pub.doi and pub.doi != "" %}{% assign ext = "https://doi.org/" | append: pub.doi %}{% endif %}{% endif %}{% if ext and ext != "" %}<a href="{{ ext }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}<a href="{{ pub.url | relative_url }}">{{ pub.title }}</a>{% endif %}
       <div class="uk-text-meta">
         {% if pub.authors %}{{ pub.authors | join: ", " }}{% endif %}
         {% if pub.venue %} · <em>{{ pub.venue }}</em>{% endif %}

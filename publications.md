@@ -22,7 +22,7 @@ permalink: /publications/
   {% for pub in year_group.items %}
   <li>
     <div class="uk-margin-small-bottom">
-      <strong>{{ pub.title }}</strong>
+      <strong>{% assign ext = pub.pdf_url | default: pub.link %}{% if ext == nil or ext == "" %}{% if pub.doi and pub.doi != "" %}{% assign ext = "https://doi.org/" | append: pub.doi %}{% endif %}{% endif %}{% if ext and ext != "" %}<a href="{{ ext }}" target="_blank" rel="noopener">{{ pub.title }}</a>{% else %}<a href="{{ pub.url | relative_url }}">{{ pub.title }}</a>{% endif %}</strong>
     </div>
     {% if pub.authors and pub.authors.size > 0 %}
     <div class="uk-text-small uk-margin-small-bottom">
@@ -51,7 +51,7 @@ permalink: /publications/
     {% if pub.doi or pub.link or pub.pdf_url %}
     <div class="uk-margin-small-top">
       {% if pub.doi %}<a href="https://doi.org/{{ pub.doi }}" class="uk-button uk-button-text uk-margin-small-right" target="_blank">DOI</a>{% endif %}
-      {% if pub.link %}<a href="{{ pub.link }}" class="uk-button uk-button-text uk-margin-small-right" target="_blank">Link</a>{% endif %}
+      {% if pub.link %}<a href="{{ pub.link }}" class="uk-button uk-button-text uk-margin-small-right" target="_blank" rel="noopener">Link</a>{% endif %}
       {% if pub.pdf_url %}<a href="{{ pub.pdf_url }}" class="uk-button uk-button-text" target="_blank">PDF</a>{% endif %}
     </div>
     {% endif %}
