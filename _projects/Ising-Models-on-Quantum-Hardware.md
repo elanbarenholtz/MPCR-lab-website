@@ -43,6 +43,8 @@ The Ising models studied here are the mathematical form of many everyday busines
 
 Our research also yields practical lessons for these uses: which problems suit current quantum hardware, how to formulate and embed them, and how to benchmark honestly against strong classical methods, so that organizations can tell when quantum optimization adds value and when a classical solver is the better choice. The same workflow, from problem formulation to QUBO to benchmarking across solvers, is what the high school fellows below applied to evacuation routing, emergency power allocation and EEG feature selection.
 
+**Working with industry:** organizations interested in exploring quantum and classical optimization for their own problems are welcome to contact Natalia Romero, Ph.D., at [nromero@fau.edu](mailto:nromero@fau.edu).
+
 ## Approach
 
 Structured random-field Ising instances with exactly certified ground states, pre-registered predictions, replication on several D-Wave processors, and comparison against simulated annealing and other classical baselines. The work is part of the lab's broader [D-Wave Quantum Computing](/projects/D-Wave-Quantum-Computing/) effort.
