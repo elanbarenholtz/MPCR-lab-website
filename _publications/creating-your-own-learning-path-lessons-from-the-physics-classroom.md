@@ -7,6 +7,7 @@ link: https://stars.library.ucf.edu/traiil/36
 pdf_url: https://stars.library.ucf.edu/cgi/viewcontent.cgi?article=1039&context=traiil
 project_slugs:
 - AIClassroom
+- Learning-Analytics
 publication_type: teaching resource
 tags:
 - physics education

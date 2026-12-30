@@ -9,13 +9,14 @@ email: nromero@fau.edu
 faculty: true
 fellow: false
 github: https://github.com/romeronatalia
-image: /uploads/avatars/Natalia-Romero.jpg
+image: /uploads/avatars/Natalia-Romero.jpg?v=2
 instagram: ''
 linkedin: https://www.linkedin.com/in/romeronatalia/
 project_slugs:
 - Ising-Models-on-Quantum-Hardware
 - Opinion-Dynamics
 - Ancient-Civilizations-Sparse-Data
+- Learning-Analytics
 research_interests:
 - Quantum Annealing
 - Complex Social Systems
