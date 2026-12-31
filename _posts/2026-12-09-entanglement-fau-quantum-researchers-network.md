@@ -37,7 +37,7 @@ Forty-five researchers responded, from engineering and computer science, the sci
 
 Building on this partnership, the MPCR Lab has shared a summary of the results with FAU's Division of Research, with suggested next steps for growing quantum research at FAU: hands-on access to the Advantage2, cross-college working groups, support for student fellowships, seed funding for team proposals and pathways to industry partners.
 
-## Join or update the network
+## Are you using quantum computing in your research? Join the network or update your responses
 
 FAU researchers, faculty, staff and postdocs who work with quantum technologies, or would like to, are welcome to join the map at any time:
 
