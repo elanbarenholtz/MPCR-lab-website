@@ -36,6 +36,13 @@ Forty-five researchers responded, from engineering and computer science, the sci
 
 The MPCR Lab has shared a summary of the results with FAU's Division of Research, with suggested next steps for growing quantum research at FAU: hands-on access to the Advantage2, cross-college working groups, support for student fellowships, seed funding for team proposals and pathways to industry partners.
 
-Researchers who would like to join the map or connect with the network can contact Dr. Natalia Romero at [nromero@fau.edu](mailto:nromero@fau.edu).
+## Join or update the network
+
+FAU researchers, faculty, staff and postdocs who work with quantum technologies, or would like to, are welcome to join the map at any time:
+
+- **[Join or update the FAU Quantum Research Map](https://script.google.com/macros/s/AKfycbwcXR812EtajN0exi2WBTLhWqKnWMED2y1Npnu_RRWf427BERSFhz3sZ4DRF-8u9HUv/exec){:target="_blank" rel="noopener"}**: new to the network, or have a new project, paper or student? Submit the survey; your latest answers are the ones that count.
+- **[Find your Entangle! match](https://script.google.com/macros/s/AKfycbwcXR812EtajN0exi2WBTLhWqKnWMED2y1Npnu_RRWf427BERSFhz3sZ4DRF-8u9HUv/exec?view=pairs){:target="_blank" rel="noopener"}**: participants who chose to be named on the map can enter their FAU email to see the colleagues they were paired with and anneal the matching problem themselves.
+
+Questions? Contact Dr. Natalia Romero at [nromero@fau.edu](mailto:nromero@fau.edu).
 
 More about the lab's quantum work: [Ising Models on Quantum Hardware](/projects/Ising-Models-on-Quantum-Hardware/).
