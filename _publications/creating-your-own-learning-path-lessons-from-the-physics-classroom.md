@@ -9,9 +9,6 @@ project_slugs:
 - AIClassroom
 - Learning-Analytics
 publication_type: teaching resource
-tags:
-- physics education
-- AI in education
 title: 'Creating your Own Learning Path: Lessons from the Physics Classroom'
 url: https://stars.library.ucf.edu/traiil/36
 venue: Teaching Repository for AI-Infused Learning (UCF STARS)
