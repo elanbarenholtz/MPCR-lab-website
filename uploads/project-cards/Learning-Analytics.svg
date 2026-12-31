@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 717 400" width="717" height="400" font-family="Helvetica, Arial, sans-serif">
+<rect width="717" height="400" fill="#fbfbf8"/>
+<defs><marker id="a" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e8a33d"/></marker></defs>
+<polygon points="200.0,169.5 226.4,184.8 226.4,215.2 200.0,230.5 173.6,215.2 173.6,184.8" fill="none" stroke="#d5dde8" stroke-width="1"/>
+<polygon points="200.0,139.0 252.8,169.5 252.8,230.5 200.0,261.0 147.2,230.5 147.2,169.5" fill="none" stroke="#d5dde8" stroke-width="1"/>
+<polygon points="200.0,108.5 279.2,154.2 279.2,245.8 200.0,291.5 120.8,245.8 120.8,154.2" fill="none" stroke="#d5dde8" stroke-width="1"/>
+<polygon points="200.0,78.0 305.7,139.0 305.7,261.0 200.0,322.0 94.3,261.0 94.3,139.0" fill="none" stroke="#d5dde8" stroke-width="1"/>
+<line x1="200" y1="200" x2="200.0" y2="78.0" stroke="#d5dde8"/>
+<text x="200.0" y="51.6" text-anchor="middle" font-size="10.5" fill="#4a5361">Conceptual</text>
+<text x="200.0" y="63.6" text-anchor="middle" font-size="10.5" fill="#4a5361">understanding</text>
+<line x1="200" y1="200" x2="305.7" y2="139.0" stroke="#d5dde8"/>
+<text x="326.8" y="124.8" text-anchor="start" font-size="10.5" fill="#4a5361">Prompt</text>
+<text x="326.8" y="136.8" text-anchor="start" font-size="10.5" fill="#4a5361">depth</text>
+<line x1="200" y1="200" x2="305.7" y2="261.0" stroke="#d5dde8"/>
+<text x="326.8" y="271.2" text-anchor="start" font-size="10.5" fill="#4a5361">Self-</text>
+<text x="326.8" y="283.2" text-anchor="start" font-size="10.5" fill="#4a5361">regulation</text>
+<line x1="200" y1="200" x2="200.0" y2="322.0" stroke="#d5dde8"/>
+<text x="200.0" y="350.4" text-anchor="middle" font-size="10.5" fill="#4a5361">Metacognition</text>
+<line x1="200" y1="200" x2="94.3" y2="261.0" stroke="#d5dde8"/>
+<text x="73.2" y="277.2" text-anchor="end" font-size="10.5" fill="#4a5361">Agency</text>
+<line x1="200" y1="200" x2="94.3" y2="139.0" stroke="#d5dde8"/>
+<text x="73.2" y="130.8" text-anchor="end" font-size="10.5" fill="#4a5361">Reflection</text>
+<polygon points="200.0,157.3 226.4,184.8 231.7,218.3 200.0,230.5 168.3,218.3 178.9,187.8" fill="#8fb0d9" fill-opacity="0.35" stroke="#8fb0d9" stroke-width="2"/>
+<circle cx="200.0" cy="157.3" r="3.2" fill="#8fb0d9"/>
+<circle cx="226.4" cy="184.8" r="3.2" fill="#8fb0d9"/>
+<circle cx="231.7" cy="218.3" r="3.2" fill="#8fb0d9"/>
+<circle cx="200.0" cy="230.5" r="3.2" fill="#8fb0d9"/>
+<circle cx="168.3" cy="218.3" r="3.2" fill="#8fb0d9"/>
+<circle cx="178.9" cy="187.8" r="3.2" fill="#8fb0d9"/>
+<polygon points="200.0,104.8 289.8,148.2 274.0,242.7 200.0,297.6 120.8,245.8 123.9,156.1" fill="#4a78b5" fill-opacity="0.3" stroke="#2f5a92" stroke-width="2"/>
+<circle cx="200.0" cy="104.8" r="3.2" fill="#2f5a92"/>
+<circle cx="289.8" cy="148.2" r="3.2" fill="#2f5a92"/>
+<circle cx="274.0" cy="242.7" r="3.2" fill="#2f5a92"/>
+<circle cx="200.0" cy="297.6" r="3.2" fill="#2f5a92"/>
+<circle cx="120.8" cy="245.8" r="3.2" fill="#2f5a92"/>
+<circle cx="123.9" cy="156.1" r="3.2" fill="#2f5a92"/>
+<rect x="60" y="368" width="14" height="10" fill="#8fb0d9" fill-opacity="0.5" stroke="#8fb0d9"/><text x="79" y="377" font-size="10.5" fill="#4a5361">early in the course</text>
+<rect x="195" y="368" width="14" height="10" fill="#4a78b5" fill-opacity="0.4" stroke="#2f5a92"/><text x="214" y="377" font-size="10.5" fill="#4a5361">later in the course</text>
+<text x="445" y="62" font-size="13" font-weight="bold" fill="#2f3a4a">Driving your own learning path</text>
+<text x="445" y="80" font-size="10.5" fill="#4a5361">how students' prompts deepen over a course</text>
+<rect x="445" y="300" width="80" height="26" rx="6" fill="#c9d8ec"/>
+<text x="455" y="317" font-size="10.5" font-weight="bold" fill="#2f3a4a">Basic</text>
+<text x="447" y="341" font-size="9.5" fill="#4a5361" font-style="italic">“What is torque?”</text>
+<rect x="445" y="238" width="110" height="26" rx="6" fill="#8fb0d9"/>
+<text x="455" y="255" font-size="10.5" font-weight="bold" fill="white">Conceptual</text>
+<text x="447" y="279" font-size="9.5" fill="#4a5361" font-style="italic">“Why does a longer wrench help?”</text>
+<rect x="445" y="176" width="140" height="26" rx="6" fill="#4a78b5"/>
+<text x="455" y="193" font-size="10.5" font-weight="bold" fill="white">Relational</text>
+<text x="447" y="217" font-size="9.5" fill="#4a5361" font-style="italic">“How do torque and angular momentum connect?”</text>
+<rect x="445" y="114" width="170" height="26" rx="6" fill="#2f5a92"/>
+<text x="455" y="131" font-size="10.5" font-weight="bold" fill="white">Reflective</text>
+<text x="447" y="155" font-size="9.5" fill="#4a5361" font-style="italic">“What should I study next, and why?”</text>
+<path d="M431,345 L431,120" stroke="#e8a33d" stroke-width="2.5" marker-end="url(#a)"/>
+<text x="705" y="392" text-anchor="end" font-size="8.5" fill="#9aa3b0">Illustrative profiles, not study data</text>
+</svg>

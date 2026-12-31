@@ -5,6 +5,7 @@ collaborators: []
 description: "Learning analytics for STEM education: using data on how students study, ask questions and work with AI tools to understand learning and to design teaching that builds agency and metacognition."
 email: ''
 github: ''
+image: /uploads/project-cards/Learning-Analytics.jpg
 instagram: ''
 linkedin: ''
 members:
