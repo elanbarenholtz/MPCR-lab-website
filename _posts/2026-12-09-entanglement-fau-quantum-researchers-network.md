@@ -8,7 +8,7 @@ hidden: false
 author: "MPCR Lab"
 ---
 
-FAU's quantum research community came together for the first time on December 9, 2026, at **Entanglement**, a Qubits and Cheese quantum research and collaboration reception hosted jointly by the MPCR Lab and FAU Research Development in the Division of Research, at the Gruber AI Sandbox at FAU's S.E. Wimberly Library. The event was organized by [Dr. Natalia Romero](/people/Natalia-Romero/), the MPCR Lab's Quantum Research Lead, in close partnership with Research Development, and brought together faculty, research staff and postdoctoral scholars from across the university around one question: who at FAU is working with quantum technologies, and who would like to?
+FAU's quantum research community came together for the first time on December 9, 2026, at **Entanglement**, a Qubits and Cheese quantum research and collaboration reception hosted jointly by the MPCR Lab and FAU Research Development in the Division of Research, at the Gruber AI Sandbox at FAU's S.E. Wimberly Library. The event was organized by [Dr. Natalia Romero](/people/Natalia-Romero/), the MPCR Lab's Quantum Research Lead, in close partnership with Research Development, and brought together faculty, research staff and postdoctoral scholars from across the university around a few simple questions: Who at FAU is working with quantum technologies, and who would like to? What are they working on? Where do they wish to expand? And what mentoring and expertise can they offer one another?
 
 ## The first map of quantum research at FAU
 
