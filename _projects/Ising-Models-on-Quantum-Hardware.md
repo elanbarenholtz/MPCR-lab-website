@@ -4,7 +4,7 @@ building: ''
 collaborators: []
 email: ''
 github: ''
-image: /uploads/project-cards/Ising-Models-on-Quantum-Hardware.jpg?v=3
+image: /uploads/project-cards/Ising-Models-on-Quantum-Hardware.jpg?v=4
 instagram: ''
 linkedin: ''
 members: []
