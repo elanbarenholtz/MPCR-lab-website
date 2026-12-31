@@ -21,7 +21,7 @@ model_card:
     domain only — not yet tested on STEM subjects.
   results: Emergent tutoring dynamics — teacher agents adapt instruction style based
     on student agent performance patterns.
-project_leader: ''
+project_leader: Natalia-Romero
 room: ''
 tags:
 - AI in education

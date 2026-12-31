@@ -8,7 +8,7 @@ instagram: ''
 linkedin: ''
 members:
 - Natalia-Romero
-project_leader: ''
+project_leader: Natalia-Romero
 room: ''
 twitter: ''
 vimeo: ''
