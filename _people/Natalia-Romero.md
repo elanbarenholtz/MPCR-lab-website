@@ -1,7 +1,7 @@
 ---
 active: true
 alumni: false
-bio: Chief Program Strategy Officer <br> Co-Principal Investigator (Co-PI) <br> MPCR Lab Quantum Research Lead
+bio: Chief Program Strategy Officer <br> MPCR Lab Quantum Research Lead
 building: ''
 contact: true
 director: false
