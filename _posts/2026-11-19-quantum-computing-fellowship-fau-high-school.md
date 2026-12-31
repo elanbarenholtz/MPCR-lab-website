@@ -1,5 +1,5 @@
 ---
-title: "MPCR Lab Pilots Quantum Computing Fellowship for FAU High School Scholars"
+title: "FAU Science Pioneers Quantum Computing Fellowships for FAU High School Scholars"
 image: "https://www.fau.edu/science/images/quantum-computing-fellowships-for-fau-high-school-scholars.jpg"
 categories: [news]
 tags: [quantum computing, D-Wave, education, fellowship, FAU High School]
@@ -7,7 +7,7 @@ hidden: false
 author: "MPCR Lab"
 ---
 
-FAU's Charles E. Schmidt College of Science has featured the MPCR Lab's pilot **quantum computing fellowship for dual-enrolled FAU High School students**, created and directed by [Natalia Romero, Ph.D.](/people/Natalia-Romero/), the lab's Quantum Research Lead.
+[Dr. Natalia Romero](/people/Natalia-Romero/), the MPCR Lab's Quantum Research Lead, created and directs a pilot **quantum computing fellowship for dual-enrolled FAU High School students**, now featured by FAU's Charles E. Schmidt College of Science.
 
 From May to August 2026, three fellows worked in the Gruber AI Sandbox in FAU's S.E. Wimberly Library with the same tools, infrastructure and D-Wave Leap hardware access the lab uses in its own research, running on real quantum annealing hardware rather than only simulations.
 
