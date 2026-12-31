@@ -1,18 +1,81 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" style="stop-color:#2d5a3d;stop-opacity:1"/>
-      <stop offset="100%" style="stop-color:#0a0a1a;stop-opacity:1"/>
-    </linearGradient>
-  </defs>
-  <rect width="400" height="200" fill="url(#bg)"/>
-  <circle cx="172" cy="6" r="32" fill="white" opacity="0.08"/>
-    <circle cx="237" cy="23" r="57" fill="white" opacity="0.1"/>
-    <circle cx="251" cy="186" r="31" fill="white" opacity="0.12"/>
-    <circle cx="167" cy="121" r="27" fill="white" opacity="0.14"/>
-    <circle cx="152" cy="139" r="52" fill="white" opacity="0.16"/>
-    <circle cx="177" cy="25" r="37" fill="white" opacity="0.18"/>
-    
-  <text x="200" y="90" text-anchor="middle" font-family="monospace" font-size="48" font-weight="bold" fill="white" opacity="0.3">AC</text>
-  <text x="200" y="130" text-anchor="middle" font-family="sans-serif" font-size="16" fill="white" opacity="0.7">AIClassroom</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 717 400" width="717" height="400" font-family="Helvetica, Arial, sans-serif">
+<rect width="717" height="400" fill="#fbfbf8"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#8a94a3"/></marker></defs>
+<circle cx="115" cy="120" r="66" fill="#e9f0f8" stroke="#8fb0d9" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="115" y="49" text-anchor="middle" font-size="11" fill="#5b6b80" font-weight="bold">Group A</text>
+<circle cx="345" cy="120" r="66" fill="#e9f0f8" stroke="#8fb0d9" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="345" y="49" text-anchor="middle" font-size="11" fill="#5b6b80" font-weight="bold">Group B</text>
+<circle cx="115" cy="292" r="66" fill="#e9f0f8" stroke="#8fb0d9" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="115" y="221" text-anchor="middle" font-size="11" fill="#5b6b80" font-weight="bold">Group C</text>
+<circle cx="345" cy="292" r="66" fill="#e9f0f8" stroke="#8fb0d9" stroke-width="1.2" stroke-dasharray="3 3"/>
+<text x="345" y="221" text-anchor="middle" font-size="11" fill="#5b6b80" font-weight="bold">Group D</text>
+<path d="M147.7,139.3 Q242.4,113.4 307.1,117.5" fill="none" stroke="#8fb0d9" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M150.4,278.2 Q257.0,252.0 333.6,255.8" fill="none" stroke="#8fb0d9" stroke-width="1.6" stroke-dasharray="5 4"/>
+<path d="M361.1,154.4 Q386.5,212.5 382.0,300.6" fill="none" stroke="#8fb0d9" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="115.0" y1="82.0" x2="147.7" y2="139.3" stroke="#4a78b5" stroke-width="2.2"/>
+<line x1="115.0" y1="82.0" x2="82.3" y2="139.3" stroke="#4a78b5" stroke-width="2.2"/>
+<line x1="115.0" y1="82.0" x2="115" y2="120" stroke="#e8a33d" stroke-width="1.6"/>
+<line x1="147.7" y1="139.3" x2="82.3" y2="139.3" stroke="#4a78b5" stroke-width="2.2"/>
+<line x1="147.7" y1="139.3" x2="115" y2="120" stroke="#e8a33d" stroke-width="1.6"/>
+<line x1="82.3" y1="139.3" x2="115" y2="120" stroke="#e8a33d" stroke-width="1.6"/>
+<line x1="366.5" y1="88.6" x2="361.1" y2="154.4" stroke="#4a78b5" stroke-width="2.2"/>
+<line x1="366.5" y1="88.6" x2="307.1" y2="117.5" stroke="#4a78b5" stroke-width="2.2"/>
+<line x1="366.5" y1="88.6" x2="345" y2="120" stroke="#e8a33d" stroke-width="1.6"/>
+<line x1="361.1" y1="154.4" x2="307.1" y2="117.5" stroke="#4a78b5" stroke-width="2.2"/>
+<line x1="361.1" y1="154.4" x2="345" y2="120" stroke="#e8a33d" stroke-width="1.6"/>
+<line x1="307.1" y1="117.5" x2="345" y2="120" stroke="#e8a33d" stroke-width="1.6"/>
+<line x1="150.4" y1="278.2" x2="108.8" y2="329.5" stroke="#4a78b5" stroke-width="2.2"/>
+<line x1="150.4" y1="278.2" x2="85.1" y2="268.5" stroke="#4a78b5" stroke-width="2.2"/>
+<line x1="150.4" y1="278.2" x2="115" y2="292" stroke="#e8a33d" stroke-width="1.6"/>
+<line x1="108.8" y1="329.5" x2="85.1" y2="268.5" stroke="#4a78b5" stroke-width="2.2"/>
+<line x1="108.8" y1="329.5" x2="115" y2="292" stroke="#e8a33d" stroke-width="1.6"/>
+<line x1="85.1" y1="268.5" x2="115" y2="292" stroke="#e8a33d" stroke-width="1.6"/>
+<line x1="382.0" y1="300.6" x2="318.7" y2="319.5" stroke="#4a78b5" stroke-width="2.2"/>
+<line x1="382.0" y1="300.6" x2="333.6" y2="255.8" stroke="#4a78b5" stroke-width="2.2"/>
+<line x1="382.0" y1="300.6" x2="345" y2="292" stroke="#e8a33d" stroke-width="1.6"/>
+<line x1="318.7" y1="319.5" x2="333.6" y2="255.8" stroke="#4a78b5" stroke-width="2.2"/>
+<line x1="318.7" y1="319.5" x2="345" y2="292" stroke="#e8a33d" stroke-width="1.6"/>
+<line x1="333.6" y1="255.8" x2="345" y2="292" stroke="#e8a33d" stroke-width="1.6"/>
+<rect x="30" y="30" width="400" height="355" rx="18" fill="none" stroke="#8a94a3" stroke-width="1.2" stroke-dasharray="6 5"/>
+<text x="42" y="22" font-size="10.5" fill="#5b6b80">Learning community</text>
+<line x1="572" y1="175" x2="436" y2="175" stroke="#8a94a3" stroke-width="1.4" stroke-dasharray="2 4" marker-end="url(#ar)"/>
+<circle cx="115.0" cy="82.0" r="17" fill="#4a78b5" stroke="#2f5a92" stroke-width="1.5"/>
+<text x="115.0" y="85.5" text-anchor="middle" font-size="9.5" fill="white">Student</text>
+<circle cx="147.7" cy="139.3" r="17" fill="#4a78b5" stroke="#2f5a92" stroke-width="1.5"/>
+<text x="147.7" y="142.8" text-anchor="middle" font-size="9.5" fill="white">Student</text>
+<circle cx="82.3" cy="139.3" r="17" fill="#4a78b5" stroke="#2f5a92" stroke-width="1.5"/>
+<text x="82.3" y="142.8" text-anchor="middle" font-size="9.5" fill="white">Student</text>
+<rect x="101" y="109" width="28" height="22" rx="6" fill="#e8a33d" stroke="#b97a1f" stroke-width="1.3"/>
+<text x="115" y="124" text-anchor="middle" font-size="11" font-weight="bold" fill="white">AI</text>
+<circle cx="366.5" cy="88.6" r="17" fill="#4a78b5" stroke="#2f5a92" stroke-width="1.5"/>
+<text x="366.5" y="92.1" text-anchor="middle" font-size="9.5" fill="white">Student</text>
+<circle cx="361.1" cy="154.4" r="17" fill="#4a78b5" stroke="#2f5a92" stroke-width="1.5"/>
+<text x="361.1" y="157.9" text-anchor="middle" font-size="9.5" fill="white">Student</text>
+<circle cx="307.1" cy="117.5" r="17" fill="#4a78b5" stroke="#2f5a92" stroke-width="1.5"/>
+<text x="307.1" y="121.0" text-anchor="middle" font-size="9.5" fill="white">Student</text>
+<rect x="331" y="109" width="28" height="22" rx="6" fill="#e8a33d" stroke="#b97a1f" stroke-width="1.3"/>
+<text x="345" y="124" text-anchor="middle" font-size="11" font-weight="bold" fill="white">AI</text>
+<circle cx="150.4" cy="278.2" r="17" fill="#4a78b5" stroke="#2f5a92" stroke-width="1.5"/>
+<text x="150.4" y="281.7" text-anchor="middle" font-size="9.5" fill="white">Student</text>
+<circle cx="108.8" cy="329.5" r="17" fill="#4a78b5" stroke="#2f5a92" stroke-width="1.5"/>
+<text x="108.8" y="333.0" text-anchor="middle" font-size="9.5" fill="white">Student</text>
+<circle cx="85.1" cy="268.5" r="17" fill="#4a78b5" stroke="#2f5a92" stroke-width="1.5"/>
+<text x="85.1" y="272.0" text-anchor="middle" font-size="9.5" fill="white">Student</text>
+<rect x="101" y="281" width="28" height="22" rx="6" fill="#e8a33d" stroke="#b97a1f" stroke-width="1.3"/>
+<text x="115" y="296" text-anchor="middle" font-size="11" font-weight="bold" fill="white">AI</text>
+<circle cx="382.0" cy="300.6" r="17" fill="#4a78b5" stroke="#2f5a92" stroke-width="1.5"/>
+<text x="382.0" y="304.1" text-anchor="middle" font-size="9.5" fill="white">Student</text>
+<circle cx="318.7" cy="319.5" r="17" fill="#4a78b5" stroke="#2f5a92" stroke-width="1.5"/>
+<text x="318.7" y="323.0" text-anchor="middle" font-size="9.5" fill="white">Student</text>
+<circle cx="333.6" cy="255.8" r="17" fill="#4a78b5" stroke="#2f5a92" stroke-width="1.5"/>
+<text x="333.6" y="259.3" text-anchor="middle" font-size="9.5" fill="white">Student</text>
+<rect x="331" y="281" width="28" height="22" rx="6" fill="#e8a33d" stroke="#b97a1f" stroke-width="1.3"/>
+<text x="345" y="296" text-anchor="middle" font-size="11" font-weight="bold" fill="white">AI</text>
+<circle cx="600" cy="175" r="26" fill="#eef0f3" stroke="#8a94a3" stroke-width="1.6"/>
+<text x="600" y="178.5" text-anchor="middle" font-size="10" fill="#4a5361">Instructor</text>
+<text x="600" y="219" text-anchor="middle" font-size="10.5" fill="#4a5361" font-style="italic">facilitator · designer</text>
+<text x="600" y="233" text-anchor="middle" font-size="10.5" fill="#4a5361" font-style="italic">observes and nudges</text>
+<line x1="505" y1="320" x2="527" y2="320" stroke="#4a78b5" stroke-width="2.2"/><text x="533" y="323.5" font-size="10" fill="#4a5361">peer discussion</text>
+<line x1="505" y1="335" x2="527" y2="335" stroke="#8fb0d9" stroke-width="1.6" stroke-dasharray="5 4"/><text x="533" y="338.5" font-size="10" fill="#4a5361">ideas shared across groups</text>
+<line x1="505" y1="350" x2="527" y2="350" stroke="#e8a33d" stroke-width="1.6"/><text x="533" y="353.5" font-size="10" fill="#4a5361">AI as thinking partner</text>
 </svg>

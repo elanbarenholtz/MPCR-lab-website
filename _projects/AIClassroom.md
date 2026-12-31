@@ -7,7 +7,7 @@ collaborators: []
 description: "AIClassroom studies how large language models can support teaching and learning, from multi-agent simulations of entire classrooms to AI-supported learning strategies tested with undergraduate physics students."
 email: ''
 github: ''
-image: /uploads/project-cards/AIClassroom.jpg
+image: /uploads/project-cards/AIClassroom.jpg?v=2
 instagram: ''
 linkedin: ''
 members: []
