@@ -1,5 +1,5 @@
 ---
-title: "MPCR Lab Hosts Entanglement, FAU's First Quantum Researchers Network Event"
+title: "MPCR Lab and FAU Research Development Host Entanglement, FAU's First Quantum Researchers Network Event"
 image: "news-pictures/2026-12-09-qubits-and-cheese-invitation.jpg"
 image_full: true
 categories: [news]
@@ -8,7 +8,7 @@ hidden: false
 author: "MPCR Lab"
 ---
 
-FAU's quantum research community came together for the first time on December 9, 2026, at **Entanglement**, a Qubits and Cheese quantum research and collaboration reception hosted by the MPCR Lab with FAU Research Development in the Division of Research, in the Gruber AI Sandbox at FAU's S.E. Wimberly Library. The event was organized by [Dr. Natalia Romero](/people/Natalia-Romero/), the lab's Quantum Research Lead, and brought together faculty, research staff and postdoctoral scholars from across the university around one question: who at FAU is working with quantum technologies, and who would like to?
+FAU's quantum research community came together for the first time on December 9, 2026, at **Entanglement**, a Qubits and Cheese quantum research and collaboration reception hosted jointly by the MPCR Lab and FAU Research Development in the Division of Research, at the Gruber AI Sandbox at FAU's S.E. Wimberly Library. The event was organized by [Dr. Natalia Romero](/people/Natalia-Romero/), the MPCR Lab's Quantum Research Lead, in close partnership with Research Development, and brought together faculty, research staff and postdoctoral scholars from across the university around one question: who at FAU is working with quantum technologies, and who would like to?
 
 ## The first map of quantum research at FAU
 
@@ -35,7 +35,7 @@ Forty-five researchers responded, from engineering and computer science, the sci
 
 ## What comes next
 
-The MPCR Lab has shared a summary of the results with FAU's Division of Research, with suggested next steps for growing quantum research at FAU: hands-on access to the Advantage2, cross-college working groups, support for student fellowships, seed funding for team proposals and pathways to industry partners.
+Building on this partnership, the MPCR Lab has shared a summary of the results with FAU's Division of Research, with suggested next steps for growing quantum research at FAU: hands-on access to the Advantage2, cross-college working groups, support for student fellowships, seed funding for team proposals and pathways to industry partners.
 
 ## Join or update the network
 
