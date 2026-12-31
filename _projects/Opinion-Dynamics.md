@@ -4,6 +4,7 @@ building: ''
 collaborators: []
 email: ''
 github: ''
+image: /uploads/project-cards/Opinion-Dynamics.jpg?v=3
 instagram: ''
 linkedin: ''
 members:
