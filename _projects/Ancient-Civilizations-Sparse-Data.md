@@ -4,7 +4,7 @@ building: ''
 collaborators: []
 email: ''
 github: ''
-image: /uploads/project-cards/Ancient-Civilizations-Sparse-Data.jpg?v=2
+image: /uploads/project-cards/Ancient-Civilizations-Tablets.jpg
 instagram: ''
 linkedin: ''
 members:
