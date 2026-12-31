@@ -8,13 +8,13 @@ hidden: false
 author: "MPCR Lab"
 ---
 
-FAU's quantum research community came together for the first time on December 9, 2026, at **Entanglement**, a Qubits and Cheese quantum research and collaboration reception hosted jointly by the MPCR Lab and FAU Research Development in the Division of Research, at the Gruber AI Sandbox at FAU's S.E. Wimberly Library. The event was organized by [Dr. Natalia Romero](/people/Natalia-Romero/), the MPCR Lab's Quantum Research Lead, in close partnership with Research Development, and brought together faculty, research staff and postdoctoral scholars from across the university around a few simple questions: Who at FAU is working with quantum technologies, and who would like to? What are they working on? Where do they wish to expand? And what mentoring and expertise can they offer one another?
+FAU's quantum research community came together for the first time on December 9, 2026, at **Entanglement**, a Qubits and Cheese quantum research and collaboration reception hosted jointly by the MPCR Lab and FAU Research Development in the Division of Research, at the Gruber AI Sandbox at FAU's S.E. Wimberly Library. The event was organized by **[Dr. Natalia Romero](/people/Natalia-Romero/)**, the MPCR Lab's Quantum Research Lead, in close partnership with Research Development, and brought together faculty, research staff and postdoctoral scholars from across the university around a few simple questions: Who at FAU is working with quantum technologies? **And who would like to?** What are they working on? Where do they wish to expand? And what mentoring and expertise can they offer one another?
 
 ## The first map of quantum research at FAU
 
 Before the event, researchers answered a survey about their work, methods, platforms and collaboration interests. Their answers built the **FAU Quantum Research Map**, the first live picture of quantum research at the university: each participant is a node, grouped by college or unit and linked to colleagues through shared fields, methods and goals. The map was presented live at the event and keeps growing as researchers add new projects, papers and students. Participants chose whether to appear by name, anonymously, or only in the overall totals.
 
-Attendees also played **Entangle!**, a matching game that paired colleagues across fields using a QUBO, the kind of optimization problem FAU's D-Wave Advantage2 quantum annealer is built to solve.
+Attendees also played **<span style="color:#d62828">Entangle!</span>**, a matching game that paired colleagues across fields using a QUBO, the kind of optimization problem FAU's D-Wave Advantage2 quantum annealer is built to solve.
 
 ## Speakers
 
@@ -42,8 +42,8 @@ Building on this partnership, the MPCR Lab has shared a summary of the results w
 FAU researchers, faculty, staff and postdocs who work with quantum technologies, or would like to, are welcome to join the map at any time:
 
 - **[Join or update the FAU Quantum Research Map](https://script.google.com/macros/s/AKfycbwcXR812EtajN0exi2WBTLhWqKnWMED2y1Npnu_RRWf427BERSFhz3sZ4DRF-8u9HUv/exec){:target="_blank" rel="noopener"}**: new to the network, or have a new project, paper or student? Submit the survey; your latest answers are the ones that count.
-- **[Find your Entangle! match](https://script.google.com/macros/s/AKfycbwcXR812EtajN0exi2WBTLhWqKnWMED2y1Npnu_RRWf427BERSFhz3sZ4DRF-8u9HUv/exec?view=pairs){:target="_blank" rel="noopener"}**: participants who chose to be named on the map can enter their FAU email to see the colleagues they were paired with and anneal the matching problem themselves.
+- **[Find your <span style="color:#d62828">Entangle!</span> match](https://script.google.com/macros/s/AKfycbwcXR812EtajN0exi2WBTLhWqKnWMED2y1Npnu_RRWf427BERSFhz3sZ4DRF-8u9HUv/exec?view=pairs){:target="_blank" rel="noopener"}**: participants who chose to be named on the map can enter their FAU email to see the colleagues they were paired with and anneal the matching problem themselves.
 
-Questions? Contact Dr. Natalia Romero at [nromero@fau.edu](mailto:nromero@fau.edu).
+Questions? Contact **Dr. Natalia Romero** at [nromero@fau.edu](mailto:nromero@fau.edu).
 
 More about the lab's quantum work: [Ising Models on Quantum Hardware](/projects/Ising-Models-on-Quantum-Hardware/).
