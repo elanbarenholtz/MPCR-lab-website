@@ -13,6 +13,12 @@ author: "MPCR Lab"
 
 Before the event, researchers across the university answered a survey about their work, methods, platforms and collaboration interests. Their answers built the **FAU Quantum Research Map**, a live network in which each participant is a node, grouped by college or unit and linked to colleagues through shared research fields, methods and goals. The map was presented live at the event and kept updating as new responses arrived. Participants chose whether to appear by name, anonymously, or only in the overall totals.
 
+## Speakers
+
+**Robert Loredo**, of FAU's Division of Research, opened the program with *The Future Ahead*, a talk on where quantum computing helps today and where it does not, how to go from a research question to a first quantum run, how to choose the right quantum system for a problem, and how researchers can get time on FAU's D-Wave Advantage2.
+
+**Chris Houghtaling**, of FAU's Office of Technology Development, spoke on *Corporate Partnerships*: how quantum research can move from paper to patent to partner, including protecting and licensing inventions and building industry collaborations that fund further research.
+
 ## What the survey showed
 
 Forty-five researchers responded, from engineering and computer science, the sciences, the Brain Institute, arts and letters, business and the Division of Research. A few results stood out:
