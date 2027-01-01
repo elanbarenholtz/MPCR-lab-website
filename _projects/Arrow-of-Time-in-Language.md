@@ -1,5 +1,5 @@
 ---
-title: The Arrow of Time in Language
+title: Temporal Directionality in Language
 active: true
 project_leader: Elan-Barenholtz
 description: "Investigating whether the statistical structure of language depends on the direction in which it unfolds."
@@ -10,6 +10,6 @@ tags:
 - temporal asymmetry
 ---
 
-Is human language statistically different when read forward versus backward? This project compares language models trained on sequences in their original order and in reversed order, examining how additional context changes predictability in each direction.
+Does human language exhibit an arrow of time? Is it statistically different when read forward versus backward? This project compares language models trained on sequences in their original order and in reversed order, examining how additional context changes predictability in each direction.
 
 Comparisons across spontaneous conversation, planned speech, and written narrative test whether temporal asymmetry varies with the conditions under which language is generated. The aim is to characterize what directional regularities in language can tell us about its generative processes, while distinguishing statistical evidence in text from direct evidence about speakers' cognitive mechanisms.

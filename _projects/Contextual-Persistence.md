@@ -1,9 +1,9 @@
 ---
-title: A Scaling Law of Contextual Persistence in Human Language
+title: Long-Range Context in Language
 active: true
 project_leader: Elan-Barenholtz
 description: "Investigating how the influence of earlier linguistic context changes with distance."
-research_status: arXiv preprint
+research_status: Preprint available
 tags:
 - language dynamics
 - scaling laws
@@ -14,4 +14,4 @@ How far back in language does the arrangement of prior words matter? This projec
 
 The preprint reports an approximately inverse-distance relationship across multiple languages, corpora, and spoken and written modalities. The measure isolates the contribution of sequence arrangement beyond word occurrence. Scrambled and synthetic comparisons help characterize the specificity of the effect.
 
-[Read the preprint](https://arxiv.org/abs/2607.25184) (July 2026).
+[A scaling law of contextual persistence in human language](https://arxiv.org/abs/2607.25184) (July 2026).
