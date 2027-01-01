@@ -1,0 +1,283 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Movement and memory · MPCR Lab</title>
+<style>
+body{margin:0 auto;background:#071827;color:#f3fcfc;max-width:680px;font:16px/1.55 system-ui;padding:10px 12px 24px}canvas{width:100%;display:block}button,select{font:600 15px system-ui;color:#d6e9ec;background:#143348;border:1px solid #38546b;border-radius:8px;padding:10px;cursor:pointer}nav{display:flex;gap:6px;flex-wrap:wrap}nav.top{display:grid;grid-template-columns:1fr 1fr}button.on{background:#58edcd;color:#082332}input{width:98%;accent-color:#58edcd}p{color:#bed5db}summary{cursor:pointer}strong{color:#58edcd}small{color:#b7ced5}button:focus-visible{outline:2px solid #ffcd74}
+</style><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="brand.css"><div class="mpcrbar dark"><a class="mpcr" href="https://mpcrlab.com/"><img src="mpcr-white.svg" alt="MPCR Lab" width="860" height="275"><span>Machine Perception and Cognitive Robotics Laboratory</span></a><a href="./">← All experiments</a></div>
+<nav class="top"><button id="field">Foraging world</button><button id="lab">Motor memory</button></nav>
+<canvas id="scene" width="1000" height="1130" aria-label="Forager movement or two motor circuits with six visible activity traces"></canvas>
+<input type="range" id="seek" min="1" max="30000" value="5200" aria-label="Tick or movement pair">
+<nav><button id="play">Pause</button><button id="restart">Restart</button><span id="world"><button id="food">Feeding</button> <button id="reverse">Motor reversal</button></span><span id="memory" hidden><select id="compare" aria-label="Comparison"><option value="freeze">Frozen copy</option><option value="swap">Swap motor traces</option><option value="clear">Erase traces</option></select> <select id="pair" aria-label="Pair"><option>398</option><option>402</option><option selected>798</option></select></span></nav>
+<div id="how"><p><strong>Follow the green path.</strong> Left and right motors turn the body. Their combined output moves it forward. Two front probes sample scent again after movement. The seven patches drift and replenish. A creature eats only inside a patch’s inner circle.</p><p>The enlarged view faces up to make left and right easy to read. The bars show scent at the current position and the motor commands that brought it there. At tick 10,565 the turning response flips. It returns at 19,639. One selected run, seed 3013.</p></div>
+<div id="why" hidden><p><strong>Replay one decision.</strong> Both circuits start with the same noise. The first command leaves activity in six units. A new burst of noise and whatever activity remains generate the second command. The green circuit learns from the outcome. The frozen copy stops learning after pair 400.</p><p>Select a pair or scrub to a different one. Swap or erase alters the adaptive copy for just that decision. Each pair loops in slow motion. Gap duration is indicated in ticks. Paddle direction shows the stronger command. The displayed bodies do not move through water in this experiment.</p></div>
+<details><summary>Reading the illustration</summary><p>Dot size tracks the magnitude of activation. White and colored dots indicate positive and negative values. In the forager, two gold tips represent chemical receptors. The ring shows the positions of six units. In the memory experiment the six units are fully connected, with no external sensors. Fin motion, filaments, lighting and body shape are illustrative.</p></details>
+<script>
+function randomStream(seed){
+ let s=seed|0;return ()=>{s=(Math.imul(s,1664525)+1013904223)|0;return (s>>>0)/4294967296}
+}
+const clip=x=>Math.min(1,Math.max(-1,x)), wrap=x=>x-Math.floor(x), diff=x=>x-Math.round(x)
+class Brain{
+ constructor(seed,mode){
+  this.mode=mode
+  this.noise=randomStream(seed*92831+21731)
+  this.rand=randomStream(seed*17027+57911)
+  this.x=new Float64Array(6)
+  this.w=Float64Array.from({length:18},()=>this.draw())
+  this.dry=0
+ }
+ draw(){
+  const z=2*this.rand()-1
+  return this.mode==='uniform'?z:Math.tanh(6*z)
+ }
+ act(l,r){
+  const {x,w}=this
+  let p=x[5]
+  for(let i=0;i<6;i++){
+   const old=x[i]
+   const u=3*(w[3*i]*l+w[3*i+1]*r)+.13*(this.noise()-.5)
+   x[i]=this.mode==='instant'?Math.tanh(u):old+.52*(Math.tanh(u+.33*w[3*i+2]*p)-old)
+   p=old
+  }
+  return [clip(.6+.65*x[0]),clip(.6+.65*x[3])]
+ }
+ adapt(fed){
+  // One counter suffices for identical local copies receiving the same pulse.
+  this.dry=fed?0:this.dry+1
+  if(this.dry>=170){
+   for(let i=0;i<this.w.length;i++)if(this.rand()<.35)this.w[i]=this.draw()
+   this.dry=115
+  }
+ }
+}
+
+class Animal{
+ constructor(seed,mode='learn',cost=.0006){
+  const rnd=randomStream(seed*137413+124)
+  this.food=Array.from({length:7},()=>({x:rnd(),y:rnd(),dx:(rnd()-.5)*.0015,dy:(rnd()-.5)*.0015,q:.22}))
+  this.x=this.y=.5;this.a=rnd()*Math.PI*2; this.c=new Brain(seed,mode);this.cost=cost;this.mode=mode;this.e=8;this.t=0;this.gross=0
+ }
+ sample(side){
+  const x=this.x+.04*Math.cos(this.a)-side*.025*Math.sin(this.a), y=this.y+.04*Math.sin(this.a)+side*.025*Math.cos(this.a)
+  let s=0
+  for(const f of this.food){s+=Math.exp(-(diff(x-f.x)**2+diff(y-f.y)**2)/.02)*f.q/.22}
+  return Math.tanh(s)
+ }
+ step(polarity=1,locked=false,donor=false){
+  if(this.e<=0)return
+  const [l,r]=this.c.act(this.sample(1),this.sample(this.mode==='mono'?1:-1))
+  this.a+=polarity*.16*(r-l)
+  this.x=wrap(this.x+.004*(l+r)*Math.cos(this.a));this.y=wrap(this.y+.004*(l+r)*Math.sin(this.a))
+  let gain=0
+  for(const f of this.food){
+   f.x=wrap(f.x+f.dx);f.y=wrap(f.y+f.dy)
+   const g=diff(this.x-f.x)**2+diff(this.y-f.y)**2<.045**2?Math.min(.009,f.q):0
+   gain+=g; f.q=Math.min(.22,f.q-g+.00045)
+  }
+  this.gross+=gain;this.e=Math.max(0,Math.min(8,this.e+gain-this.cost-.00014*(l*l+r*r)))
+  this.t++
+  if(!locked)this.c.adapt(this.mode==='yoked'?donor:gain>0)
+  return gain>0
+
+ }
+}
+
+function rng(seed){let s=seed|0;return ()=>{let z=s=(s+0x6D2B79F5)|0;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);return ((z^(z>>>14))>>>0)/4294967296}}
+const N=6
+class Net {
+ constructor(seed,mode='adaptive'){
+  this.noise=rng(seed*92831+21731)
+  const r=rng(seed*17027+57911)
+  this.w=Float64Array.from({length:N*N},()=>.1*(r()-.5))
+  this.x=new Float64Array(N)
+  this.y=this.x.slice()
+  this.mask=this.w.map(()=>1)
+  if(mode==='sparse')for(let i=0;i<N;i++){
+   let count=0
+   while(count<3){let k=i*N+Math.floor(r()*N);if(this.mask[k]){this.mask[k]=0;this.w[k]=0;count++}}
+  }
+ }
+ fire(dt){
+  const {w,x,y}=this
+  const decay=Math.exp(-dt/10)
+  for(let i=0;i<N;i++)x[i]*=decay
+  for(let i=0;i<N;i++){
+   let z=0
+   for(let j=0;j<N;j++)z+=w[i*N+j]*x[j]
+   y[i]=Math.tanh(z+2*this.noise()-1)
+  }
+  return y[0]-y[3]
+ }
+ commit(m,locked=false){
+  const {w,x,y}=this
+  if(!locked)for(let i=0;i<N;i++)for(let j=0;j<N;j++){
+   let k=i*N+j
+   if(this.mask[k])w[k]=.995*w[k]+.8*m*y[i]*x[j]
+  }
+  x.set(y)
+ }
+}
+function session(seed,mode='adaptive',donor=null,probe=null){
+ const r=rng(seed*91273+3),net=new Net(seed,mode),sign=seed%2?1:-1
+ const log=[]
+ for(let t=0;t<800;t++){
+  const rule=sign*(t<400?1:-1)
+  const lock=mode==='fixed'||(mode==='freeze'&&t>=400)
+  const gap=85+Math.floor(r()*36),delay=1+Math.floor(r()*8)
+  const first=net.fire(gap)
+  net.commit(0,lock)
+  if(mode==='clear')net.x.fill(0)
+  const next=net.fire(delay)
+  const hit=+(first*next*rule>0)
+  const feedback=(mode==='yoked'?donor[t].hit:hit)?1:mode==='positive'?0:-1
+  net.commit(feedback,lock)
+  log.push({first,next,gap,delay,hit,rule})
+  if(probe&&(t===399||t===799))probe(net,seed,t+1,rule)
+ }
+ return log
+}
+
+const $=id=>document.getElementById(id),g=$('scene').getContext('2d')
+const white='#edf8f8',muted='#a6c1cd',gold='#ffcd74',aqua='#58edcd',rose='#ffa691'
+function text(s,x,y,n=26,c=white,b=500,align='left'){g.fillStyle=c;g.font=b+' '+n+'px DejaVu Sans, sans-serif';g.textAlign=align;g.fillText(s,x,y)}
+function dot(x,y,r,c){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill()}
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function line(x,y,u,v,c,w=2){g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function glow(x,y,r,c){let f=g.createRadialGradient(x,y,0,x,y,r);f.addColorStop(0,c);f.addColorStop(1,c.slice(0,7)+'00');dot(x,y,r,f)}
+function back(t,title,tag){
+ rect(0,0,1000,1130,'#071827');glow(480,410,740,'#114054b0')
+ for(let j=0;j<155;j++)dot((j*637.3+Math.sin(t*.6+j)*12)%1000,((j*147.73-t*(2+j%7))%1130+1130)%1130,.7+j%4*.38,'#96dbe535')
+ text('AUTOREGRESSIVE BEHAVIORAL SYSTEMS',42,54,22,aqua,700)
+ text(tag,957,54,22,muted,600,'right')
+ text(title,40,125,47,white,700)
+}
+function creature(x,y,size,angle,values,left,right,t,col,probes=false){
+ g.save();g.translate(x,y);g.rotate(angle);g.scale(size,size)
+ glow(0,0,185,col+'25')
+ for(let j=-3;j<=3;j++){
+  g.beginPath();g.moveTo(j*11,46)
+  for(let k=0;k<=16;k++)g.lineTo(j*11+k*.9*j+Math.sin(t*5+k*.37+j*.5)*k*.65,47+k*(6-.36*Math.abs(j)))
+  g.lineWidth=2.2;g.strokeStyle=col+'66';g.stroke()
+ }
+ for(let side of [-1,1]){
+  let v=side<0?left:right
+  g.save();g.scale(side,1);g.translate(48,5);g.rotate(.28+v*.8+.07*Math.sin(t*7))
+  let h=g.createLinearGradient(0,0,105,0);h.addColorStop(0,col+'22');h.addColorStop(1,col+(v>.5?'e5':'6b'))
+  g.beginPath();g.moveTo(0,-26);g.bezierCurveTo(40,-52,89,-40,111,-12);g.bezierCurveTo(75,28,37,27,0,20);g.closePath()
+  g.fillStyle=h;g.fill();g.strokeStyle=col;g.lineWidth=2;g.stroke()
+  for(let j=-2;j<=2;j++){g.beginPath();g.moveTo(3,j*6);g.quadraticCurveTo(51,j*12-9,106,-12);g.strokeStyle=col+'77';g.lineWidth=1.3;g.stroke()}
+  g.restore()
+ }
+ let h=g.createRadialGradient(-22,-30,4,0,0,106);h.addColorStop(0,'#296075');h.addColorStop(.7,'#143847');h.addColorStop(1,col)
+ g.beginPath();g.moveTo(0,101);g.bezierCurveTo(-53,71,-83,-9,-57,-65);g.bezierCurveTo(-35,-110,35,-110,57,-65);g.bezierCurveTo(83,-9,53,71,0,101)
+ g.fillStyle=h;g.fill();g.lineWidth=3;g.strokeStyle=col;g.stroke()
+ for(let j=0;j<6;j++){
+  const xx=-38*Math.cos(j*Math.PI/3),yy=51*Math.sin(j*Math.PI/3)-7,v=values[j]
+  line(xx,yy,-38*Math.cos((j+1)*Math.PI/3),51*Math.sin((j+1)*Math.PI/3)-7,'#b8e7ed77')
+  glow(xx,yy,25,col+'73');dot(xx,yy,10,'#082332');dot(xx,yy,3+Math.abs(v)*7,v>0?white:col)
+ }
+ for(let side of [-1,1]){
+  line(29*side,-73,45*side,-116,col,2);dot(45*side,-116,6,probes?gold:col)
+ }
+ g.restore()
+}
+let animal,trail,record
+function start(){
+ animal=new Animal(3013);trail=[];record=[0,0]
+ const raw=animal.c.act.bind(animal.c)
+ animal.c.act=(l,r)=>{record=raw(l,r);return record}
+}
+function field(tick,time){
+ if(!animal||tick<animal.t)start()
+ while(animal.t<tick&&animal.e>0){animal.step(animal.t>=10565&&animal.t<19639?-1:1);trail.push([animal.x,animal.y]);if(trail.length>360)trail.shift()}
+ const a=animal
+ back(time,'Movement changes the next input','01   /   FORAGING')
+ text('Gold patches release scent. Contact supplies energy.',42,175,27,muted)
+ const x=42,y=225,S=665
+ rect(x-2,y-2,S+4,S+4,'#346373');rect(x,y,S,S,'#071b28')
+ g.save();g.translate(x,y);g.beginPath();g.rect(0,0,S,S);g.clip()
+ for(let k=1;k<10;k++){line(S*k/10,0,S*k/10,S,'#17323c',1);line(0,S*k/10,S,S*k/10,'#17323c',1)}
+ for(let f of a.food)for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
+  let u=(f.x+i)*S,v=(1-f.y+j)*S
+  if(u< -200||v< -200||u>S+200||v>S+200)continue
+  g.globalAlpha=.15+.85*f.q/.22
+  glow(u,v,180,'#ffbf474d');dot(u,v,S*.045,'#ffca662d');glow(u,v,42,'#ffcb5ac4');dot(u,v,7+f.q*20,gold)
+ }
+ for(let i=1;i<trail.length;i++){
+  let p=trail[i-1],q=trail[i];g.globalAlpha=i/trail.length
+  if(Math.abs(p[0]-q[0])<.5&&Math.abs(p[1]-q[1])<.5)line(S*p[0],S*(1-p[1]),S*q[0],S*(1-q[1]),aqua,4)
+ }
+ g.restore()
+ let u=x+a.x*S,v=y+(1-a.y)*S
+ creature(u,v,.25,Math.PI/2-a.a,a.c.x,record[0],record[1],time,aqua,true)
+ text('TICK  '+tick,748,252,23,white,700)
+ creature(844,398,.63,0,a.c.x,record[0],record[1],time,aqua,true)
+ for(let [k,title,l,r] of [[0,'Scent',a.sample(1),a.sample(-1)],[1,'Motors',...record]]){
+  let b=549+k*167;text(title,748,b,27,white,700)
+  ;[l,r].forEach((z,j)=>{text(j?'R':'L',748,b+46+j*39,21,muted);rect(779,b+30+j*39,171,15,'#27434f');rect(779,b+30+j*39,171*z,15,k?aqua:gold)})
+ }
+ text('Food collected',42,974,27,muted);text(a.gross.toFixed(2),42,1030,44,gold,700)
+ text('Energy remaining',420,974,27,muted);rect(420,1003,525,21,'#264250');rect(420,1003,525*a.e/8,21,aqua)
+ text('The path wraps across the edges. Body enlarged for visibility.',42,1092,23,muted)
+}
+let cache={}
+function get(n,mode){
+ let key=n+mode
+ if(cache[key])return cache[key]
+ let c=new Net(8401),rand=rng(8401*91273+3)
+ for(let j=1;j<=n;j++){
+  let gap=85+Math.floor(rand()*36),delay=1+Math.floor(rand()*8),lock=mode==='freeze'&&j>400
+  const first=c.fire(gap);c.commit(0,lock)
+  const x=Array.from(c.x)
+  if(j===n&&mode==='swap')[c.x[0],c.x[3]]=[c.x[3],c.x[0]]
+  if(j===n&&mode==='clear')c.x.fill(0)
+  const z=Array.from(c.x),next=c.fire(delay)
+  if(j===n)return cache[key]={first,next,x,z,y:Array.from(c.y),delay}
+  c.commit(first*next*(j<=400?1:-1)>0?1:-1,lock)
+ }
+}
+function lab(n,mode,p){
+ back(p*5,'What follows a spontaneous turn?','02   /   MOTOR TRACE')
+ const rule=n<=400?1:-1
+ text('Pair '+n+' of 800',42,179,27,muted);text(rule>0?'Reward repeat':'Reward switch',958,179,28,gold,700,'right')
+ const stage=p<.33?0:p<.61?1:2
+ text(['1    First command','2    Residual activity','3    Second command'][stage],500,258,32,white,700,'center')
+ line(500,315,500,854,'#345365')
+ for(let j=0;j<2;j++){
+  const m=j?mode:'learn',a=get(n,m),col=j?rose:aqua,X=j?737:263
+  const name={learn:'Adaptive',freeze:n<=400?'Identical copy':'Frozen at 400',swap:'Motor traces swapped',clear:'Activity erased'}[m]
+  text(name,X,342,27,col,700,'center')
+  let amp=stage===0?a.first:stage===1?0:a.next
+  let f=stage===1?0:Math.sin(Math.min(1,(stage===0?p:p-.61)*4)*Math.PI/2)
+  let V=stage===0?a.x:stage===1?a.z.map(v=>v*Math.exp(-a.delay*(p-.33)/2.8)):a.y
+  creature(X,545,1.23,.28*Math.sign(amp)*f,V,amp<0?f:0,amp>0?f:0,5*p,col)
+  const dir=q=>q>0?'RIGHT':'LEFT'
+  text(dir(a.first)+'   →   '+(stage<2?'?':dir(a.next)),X,773,29,white,700,'center')
+  const hit=a.first*a.next*rule>0
+  text(stage===2?(hit?'Reward':'Miss'):stage===1?a.delay+' ticks':'',X,833,30,stage<2?muted:hit?aqua:rose,700,'center')
+ }
+ const lines=mode==='freeze'?(n<=400?['Both circuits still learn. The rule reverses after pair 400.','The first command comes from the circuit itself.']:n<450?['The rule just changed. Both still tend to repeat.','Only the green circuit can change its connections.']:['After relearning, the green circuit tends to switch.','The frozen copy still tends to repeat.']):mode==='swap'?['Same first command. Same noise. Only two traces swap.','Watch which way the second command goes.']:['The copy loses all six traces before the next command.','One choice can still be correct by chance.']
+ text(lines[0],500,936,26,white,600,'center');text(lines[1],500,986,25,muted,500,'center')
+ text('Paddles illustrate motor commands. No travel or sensory cues here.',500,1085,22,muted,500,'center')
+}
+
+let isLab=false,running=true,phase=0,pos=5200,num=798,last=0
+function draw(){if(isLab)lab(num,$('compare').value,phase);else field(Math.round(pos),pos/90);$('seek').value=isLab?num:Math.round(pos)}
+function play(x){running=x;$('play').textContent=x?'Pause':'Play'}
+function tab(x){
+ isLab=x;$('world').hidden=$('how').hidden=x;$('memory').hidden=$('why').hidden=!x
+ $('field').className=x?'':'on';$('lab').className=x?'on':''
+ $('seek').max=x?800:30000;phase=0;draw();play(true)
+}
+$('field').onclick=()=>tab(false);$('lab').onclick=()=>tab(true)
+$('play').onclick=()=>{if(!isLab&&pos>=30000)pos=1;play(!running)}
+$('food').onclick=()=>{pos=5200;draw();play(true)}
+$('reverse').onclick=()=>{pos=10400;draw();play(true)}
+$('restart').onclick=()=>{if(isLab)phase=0;else pos=1;draw();play(true)}
+$('compare').onchange=()=>{phase=0;draw();play(true)}
+$('pair').onchange=()=>{num=+$('pair').value;phase=0;draw();play(true)}
+$('seek').oninput=()=>{play(false);if(isLab){num=+$('seek').value;$('pair').value=num;phase=.93}else pos=+$('seek').value;draw()}
+function frame(ms){
+ const dt=Math.min(ms-last,100);last=ms
+ if(running){if(isLab)phase=(phase+dt/4800)%1;else{pos=Math.min(30000,pos+.09*dt);if(pos>=30000)play(false)}draw()}
+ requestAnimationFrame(frame)
+}
+tab(false);requestAnimationFrame(frame)
+</script></html>

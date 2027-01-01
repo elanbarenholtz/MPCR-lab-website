@@ -63,12 +63,12 @@ I use behavioral and embedded computational approaches — neural networks runni
 # Autoregressive Cognition Theory
 My current research develops a general account of cognition as continuous generation: the brain is an autoregressive dynamical system, conditioned on its own history combined with sensory input. Rather than assuming stored representations are retrieved by distinct cognitive modules, the theory asks whether perception, memory, imagery, action, and reasoning can arise through learned dynamics. Language provides an especially clear case, because behavioral outputs can become inputs to the same system.
 
-[Read the foundational essay: Beyond Prediction](https://elanbarenholtz.substack.com/p/beyond-prediction-reconceptualizing)
+[Read the broader theory](https://www.barenholtz.ai/autoregressive-theory) · [Read the foundational essay: Beyond Prediction](https://elanbarenholtz.substack.com/p/beyond-prediction-reconceptualizing)
 
 ## Autoregressobots: experimental research
 The Autoregressobots project tests the framework using embodied agents that learn through local updates and continuous sensorimotor experience. The research program investigates the emergence of functional behavioral units, novel combinations of learned actions, perceptual generalization, spatial reasoning without explicit maps, and internally generated percepts. The site documents exploratory simulations, controls, limitations, and reproducible code and data.
 
-[Explore the research and experiments](https://autoregressive-behavior-lab.hushed-boar-3767.chatgpt.site/) · [Watch the agents learn](https://autoregressive-behavior-lab.hushed-boar-3767.chatgpt.site/watch.html)
+[Explore the research and experiments](https://mpcrlab.com/autoregressobots/) · [Watch the agents learn](https://mpcrlab.com/autoregressobots/watch.html)
 
 # The Generative Brain
 I write about the broader theoretical ideas and their implications for language, perception, memory, imagination, consciousness, and artificial intelligence in my newsletter, *The Generative Brain*.

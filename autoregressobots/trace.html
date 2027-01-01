@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>A trace of the past · MPCR Lab</title><style>
+body{background:#f7f6ee;color:#153842;font:16px/1.5 system-ui;margin:12px auto;padding:0 12px;max-width:790px}canvas,input{width:100%;accent-color:teal}button{cursor:pointer;border:1px solid #90aca8;background:white;border-radius:7px;padding:10px;color:#153842;font:600 15px system-ui}button:first-child{background:#11675b;color:white}nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}</style><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="brand.css"><div class="mpcrbar"><a class="mpcr" href="https://mpcrlab.com/"><img src="mpcr.svg" alt="MPCR Lab" width="7590" height="2753"><span>Machine Perception and Cognitive Robotics Laboratory</span></a><a href="./">← All experiments</a></div>
+<canvas width="1000" height="1110" id="c" aria-label="Sensor history, six current activations and catches on each of 200 trials, with memory delay curve."></canvas>
+<input type="range" id="bar" min="0" max="199" value="0" aria-label="Arrival number">
+<nav><button id="play">Pause</button><button id="again">Restart</button><button id="rev">Motor reversal</button><button id="other">Next creature</button></nav>
+<p>Each frame shows one decision. A sensor bends toward the incoming food and returns to zero at contact. The creature has to activate the correct paddle at that instant. The two paddle commands swap functions after arrival 100. Watch the misses until the creature finds a new connection pattern.</p>
+<p>The six bars show activity left at contact. The score grid shows one creature. The lower graph pools 100 creatures in a separate test after 100 arrivals, before reversal. Activity can carry a trace for several ticks. Tick duration is arbitrary.</p>
+<script>
+function randomStream(seed){
+ let s=seed|0;return ()=>{s=(Math.imul(s,1664525)+1013904223)|0;return (s>>>0)/4294967296}
+}
+const clip=x=>Math.min(1,Math.max(-1,x)), wrap=x=>x-Math.floor(x), diff=x=>x-Math.round(x)
+class Brain{
+ constructor(seed,mode){
+  this.mode=mode
+  this.noise=randomStream(seed*92831+21731)
+  this.rand=randomStream(seed*17027+57911)
+  this.x=new Float64Array(6)
+  this.w=Float64Array.from({length:18},()=>this.draw())
+  this.dry=0
+ }
+ draw(){
+  const z=2*this.rand()-1
+  return this.mode==='uniform'?z:Math.tanh(6*z)
+ }
+ act(l,r){
+  const {x,w}=this
+  let p=x[5]
+  for(let i=0;i<6;i++){
+   const old=x[i]
+   const u=3*(w[3*i]*l+w[3*i+1]*r)+.13*(this.noise()-.5)
+   x[i]=this.mode==='instant'?Math.tanh(u):old+.52*(Math.tanh(u+.33*w[3*i+2]*p)-old)
+   p=old
+  }
+  return [clip(.6+.65*x[0]),clip(.6+.65*x[3])]
+ }
+ adapt(fed){
+  // One counter suffices for identical local copies receiving the same pulse.
+  this.dry=fed?0:this.dry+1
+  if(this.dry>=170){
+   for(let i=0;i<this.w.length;i++)if(this.rand()<.35)this.w[i]=this.draw()
+   this.dry=115
+  }
+ }
+}
+
+function episode(seed,mode='learn'){
+ const rnd=randomStream(45683*seed+15), c=new Brain(seed,mode), side=seed%2?1:-1
+ let n=[],from,trace=[]
+ for(let j=0;j<200;j++){
+  let duration=101+Math.floor(rnd()*40)
+  // Each pair has one arrival from either side, randomized order.
+  if(j%2===0)from=rnd()<.5?-1:1
+  else from=-from
+  const dir=side*(j>=100?-1:1)
+  for(let i=1;i<=duration;i++){
+   const signal=i===duration?0:from*Math.min(1,(duration-i)*.25,i*.25)
+   if(mode==='reset'&&i===duration)c.x.fill(0)
+   const [l,r]=c.act(signal,0)
+   let hit=false
+   if(i===duration){
+    hit=(r-l)*dir*from>0
+    n.push(+hit);trace.push({from,hit,dir,l,r,x:[...c.x]})
+   }
+   if(mode!=='static'&&!(mode==='freeze'&&j>=100))c.adapt(hit)
+  }
+ }
+return trace}
+const accuracy=[99.9875, 97.925, 89.175, 82.9125, 77.0625, 71.4875, 64.3625, 58.525, 54.7625, 52.3625, 51.5625, 50.775, 50.5375, 50.175, 50.175, 50.1125, 50.0625, 50.025, 50.0, 50.0625, 49.975]
+const $=id=>document.getElementById(id),g=$('c').getContext('2d'),ink='#13343d',green='#06745f',red='#ba492a',grey='#4d686e',bg='#f7f6ee'
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function text(s,x,y,size=24,c=ink,weight=500,a='left'){g.fillStyle=c;g.textAlign=a;g.font=weight+' '+size+'px DejaVu Sans, sans-serif';g.fillText(s,x,y)}
+function line(x,y,u,v,c,w=2){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.stroke()}
+function circle(x,y,r,c){g.beginPath();g.arc(x,y,r,0,7);g.fillStyle=c;g.fill()}
+let seed=6015,frames=episode(seed),i=0,playing=true
+function draw(k){
+ i=k;$('bar').value=k
+ const a=frames[k],col=a.hit?green:red
+ rect(0,0,1000,1110,bg)
+ text('ABS   /   03      •      TEMPORAL CONTEXT',30,39,20,green,700)
+ text('Creature '+seed,970,39,22,grey,500,'right')
+ text('Same input, different actions',30,106,52,ink,700)
+ text('Arrival '+(k+1)+' of 200',30,157,28,ink,700)
+ text(k<100?'Original motor mapping':'Motors reversed',970,157,27,k<100?green:red,700,'right')
+ rect(30,184,940,297,ink)
+ text('Sensor before contact',58,230,26,'white',700)
+ text('Activity at contact',552,230,26,'white',700)
+ line(57,345,445,345,'#819ba2');line(556,345,935,345,'#819ba2')
+ const Y=v=>345-73*v
+ let s=[1,1,1,.75,.5,.25,0].map(z=>z*a.from)
+ s.forEach((v,j)=>{if(j)line(60+(j-1)*61,Y(s[j-1]),60+j*61,Y(v),'#f6cd69',6)})
+ circle(426,345,9,'#f6cd69')
+ text('0',445,353,24,'white')
+ a.x.forEach((v,j)=>rect(567+j*62,345,38,-90*v,v<0?'#f6cd69':'#60e4c3'))
+ text(a.from>0?'Positive → zero':'Negative → zero',58,452,24,'#f6cd69')
+ text('Six internal states',551,452,24,'white')
+ text('Paddle '+(a.r>a.l?'B':'A')+' activated',30,532,31,ink,700)
+ text(a.hit?'Caught':'Missed',970,532,32,col,700,'right')
+ text('Before reversal',30,589,23,grey);text('After reversal',522,589,23,grey)
+ for(let j=0;j<200;j++){
+ const n=j%100;rect(30+(j>=100?492:0)+n%25*18,610+Math.floor(n/25)*22,15,18,j>k?'#dbe2dc':frames[j].hit?green:red)
+ }
+ text('Each square is one arrival.',30,739,22,grey)
+ text('Caught',740,739,22,green,700);text('Missed',882,739,22,red,700)
+ text('How long does the trace last?',30,810,33,ink,700)
+ text('100 creatures  •  separate delay test',31,846,22,grey)
+ const X=j=>119+40*j,H=p=>1014-(p-50)*2.65
+ for(const p of [50,75,100]){text(p+'%',103,H(p)+8,20,grey,500,'right');line(119,H(p),930,H(p),'#c4d1ca')}
+ accuracy.forEach((p,j)=>{if(j)line(X(j-1),H(accuracy[j-1]),X(j),H(p),green,4);circle(X(j),H(p),5,green);if(j%5===0)text(j,X(j),1050,21,grey,500,'center')})
+ text('Extra ticks with zero input',520,1092,22,ink,600,'center')
+}
+function toggle(on){playing=on;$('play').textContent=on?'Pause':'Play'}
+$('play').onclick=()=>{if(i===199)draw(0);toggle(!playing)}
+$('bar').oninput=e=>{toggle(false);draw(+e.target.value)}
+$('again').onclick=()=>{draw(0);toggle(true)}
+$('rev').onclick=()=>{draw(100);toggle(false)}
+$('other').onclick=()=>{seed=seed===6100?6001:seed+1;frames=episode(seed);draw(0);toggle(true)}
+function advance(){if(playing){if(i<199)draw(i+1);else toggle(false)}setTimeout(advance,i<7||i>=98&&i<118?550:90)}
+draw(0);setTimeout(advance,800)
+</script></html>

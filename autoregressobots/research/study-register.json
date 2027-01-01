@@ -1,0 +1,628 @@
+[
+  {
+    "id": "F-00",
+    "theme": "Foundations",
+    "status": "Mixed",
+    "title": "Local coupling, history and transfer",
+    "result": "Co-learning partners improved later detached performance (80.89% vs 66.15% delayed), but a stricter continuous transfer test reversed the effect. History mattered under blackout; unnecessary recurrence sometimes hurt.",
+    "pack": {
+      "path": "research/data/f-00-release.zip",
+      "files": 121,
+      "omitted": 83,
+      "bytes": 936623
+    },
+    "figures": [
+      "research/figures/ARTC_simulation_results.png",
+      "research/figures/ARTC_blackout_interventions.png",
+      "research/figures/ARTC_sparse_reward.png",
+      "research/figures/ARTC_trajectory_examples.png"
+    ]
+  },
+  {
+    "id": "F-02",
+    "theme": "Functional units",
+    "status": "Mixed",
+    "title": "Functional states in continuous behavior",
+    "result": "Equivalent-state transplants preserved command direction better than unlike transplants (+13.7 points). Gait emerged in 15/128 adaptive recurrent worlds versus 14/128 fixed recurrence; no privileged discrete unit established.",
+    "pack": {
+      "path": "research/data/f-02-release.zip",
+      "files": 259,
+      "omitted": 312,
+      "bytes": 1744010
+    },
+    "figures": []
+  },
+  {
+    "id": "F-03",
+    "theme": "Functional units",
+    "status": "Mixed",
+    "title": "Novel behavioral combinations",
+    "result": "Novel combinations and causal activity grafts were possible. Fixed random features or simple traces often explained the same benefit; spontaneous learned composition remained unresolved.",
+    "pack": {
+      "path": "research/data/f-03-release.zip",
+      "files": 125,
+      "omitted": 541,
+      "bytes": 1289902
+    },
+    "figures": []
+  },
+  {
+    "id": "F-04a",
+    "theme": "Functional units",
+    "status": "Mixed",
+    "title": "Ordered behavioral units",
+    "result": "Physical operation order matters. Tests separate learned motor patterns, hidden-state transitions and causal sequence generation; see branch-specific controls.",
+    "pack": {
+      "path": "research/data/f-04a-release.zip",
+      "files": 125,
+      "omitted": 896,
+      "bytes": 1917958
+    },
+    "figures": [
+      "research/figures/ARTC_order_interlock_trace.png",
+      "research/figures/ARTC_order_internal_chain.png",
+      "research/figures/ARTC_order_learned_motor_patterns.png",
+      "research/figures/ARTC_order_material_trace.png",
+      "research/figures/ARTC_order_workshop_results.png"
+    ]
+  },
+  {
+    "id": "F-04b",
+    "theme": "Functional units",
+    "status": "Supported with scaffolds",
+    "title": "One integrated learning system",
+    "result": "All 48 teacher-free seeds completed hidden five-operation jobs after only singleton/permitted pair training (2,668 jobs). Structured physical spectra and competitive architecture were supplied; continuous mixtures and direct prediction also worked.",
+    "pack": {
+      "path": "research/data/f-04b-release.zip",
+      "files": 75,
+      "omitted": 197,
+      "bytes": 2030277
+    },
+    "figures": [
+      "research/figures/ARTC_unified_actual_sequence.png",
+      "research/figures/ARTC_unified_results.png"
+    ]
+  },
+  {
+    "id": "F-05",
+    "theme": "Functional units",
+    "status": "Mixed",
+    "title": "One recurrent population",
+    "result": "Local predictive networks completed a few hidden order-dependent chains; strict unstructured reward-driven variants failed. No robust spontaneous functional unit formation.",
+    "pack": {
+      "path": "research/data/f-05-release.zip",
+      "files": 172,
+      "omitted": 235,
+      "bytes": 2138859
+    },
+    "figures": [
+      "research/figures/ARTC_single_recurrent_hidden_sequence.png",
+      "research/figures/ARTC_single_recurrent_predictive_results.png"
+    ]
+  },
+  {
+    "id": "F-06a",
+    "theme": "Functional units",
+    "status": "Null",
+    "title": "Persistent functional assemblies",
+    "result": "Unsupervised STDP produced coactive connectivity clusters (+5.01 points over row-density expectation); none of four branches completed novel hidden five-operation chains.",
+    "pack": {
+      "path": "research/data/f-06a-release.zip",
+      "files": 194,
+      "omitted": 213,
+      "bytes": 1967721
+    },
+    "figures": [
+      "research/figures/ARTC_persistent_assemblies_prediction.png",
+      "research/figures/ARTC_persistent_assemblies_structure.png",
+      "research/figures/ARTC_persistent_assemblies_trace.png"
+    ]
+  },
+  {
+    "id": "F-06b",
+    "theme": "Functional units",
+    "status": "Mixed",
+    "title": "Metastable self-sequencing",
+    "result": "Learned recurrent networks generated distinct recurring internal states under zero input, but directed timing was not required for switching and no novel hidden five-operation sequence succeeded.",
+    "pack": {
+      "path": "research/data/f-06b-release.zip",
+      "files": 258,
+      "omitted": 320,
+      "bytes": 2254741
+    },
+    "figures": [
+      "research/figures/ARTC_metastable_actual_clamp.png",
+      "research/figures/ARTC_metastable_rate_dynamics.png",
+      "research/figures/ARTC_metastable_sequence_ablation.png",
+      "research/figures/ARTC_metastable_spike_results.png"
+    ]
+  },
+  {
+    "id": "F-07",
+    "theme": "Internal perception",
+    "status": "Mixed",
+    "title": "Specialized internal outputs",
+    "result": "Locally learned internal emissions can causally drive subsequent activity through allowed pathways. Input/output affordances and learning signals were supplied.",
+    "pack": {
+      "path": "research/data/f-07-release.zip",
+      "files": 79,
+      "omitted": 200,
+      "bytes": 2089514
+    },
+    "figures": [
+      "research/figures/ARTC_internal_outputs_bursts.png",
+      "research/figures/ARTC_internal_outputs_prediction.png",
+      "research/figures/ARTC_internal_outputs_reward.png"
+    ]
+  },
+  {
+    "id": "F-08a",
+    "theme": "Internal perception",
+    "status": "Mixed",
+    "title": "Integrated deliberation",
+    "result": "Recurrent mechanisms were tested for internally generated percepts and delayed action; functional successes depend on routing and task scaffolds.",
+    "pack": {
+      "path": "research/data/f-08a-release.zip",
+      "files": 290,
+      "omitted": 70,
+      "bytes": 1830823
+    },
+    "figures": [
+      "research/figures/ARTC_integrated_deliberation.png"
+    ]
+  },
+  {
+    "id": "F-08b",
+    "theme": "Internal perception",
+    "status": "Mixed",
+    "title": "Learned basins",
+    "result": "Tests whether locally learned activity basins stabilize behavior and support alternative trajectories; compare perturbation and matched control results in the report.",
+    "pack": {
+      "path": "research/data/f-08b-release.zip",
+      "files": 86,
+      "omitted": 53,
+      "bytes": 1079677
+    },
+    "figures": [
+      "research/figures/ARTC_learned_basins.png"
+    ]
+  },
+  {
+    "id": "F-08c",
+    "theme": "Internal perception",
+    "status": "Mixed",
+    "title": "Learned release",
+    "result": "Tests endogenous release of motor behavior following internal dynamics; no general claim of independent planning.",
+    "pack": {
+      "path": "research/data/f-08c-release.zip",
+      "files": 80,
+      "omitted": 67,
+      "bytes": 1611326
+    },
+    "figures": [
+      "research/figures/ARTC_learned_release.png"
+    ]
+  },
+  {
+    "id": "F-09a",
+    "theme": "Internal perception",
+    "status": "Mixed",
+    "title": "Offline alternatives",
+    "result": "Exploratory tests of multiple internally generated percepts; comparison and release are distinct capacities.",
+    "pack": {
+      "path": "research/data/f-09a-release.zip",
+      "files": 418,
+      "omitted": 20,
+      "bytes": 1488227
+    },
+    "figures": [
+      "research/figures/ARTC_offline_alternatives.png"
+    ]
+  },
+  {
+    "id": "F-09b",
+    "theme": "Internal perception",
+    "status": "Mixed",
+    "title": "Offline comparison",
+    "result": "Several local comparison mechanisms are tested; supplied competition and candidate affordances limit claims of spontaneous comparison.",
+    "pack": {
+      "path": "research/data/f-09b-release.zip",
+      "files": 99,
+      "omitted": 87,
+      "bytes": 1889972
+    },
+    "figures": [
+      "research/figures/ARTC_offline_comparison.png"
+    ]
+  },
+  {
+    "id": "F-10",
+    "theme": "Internal perception",
+    "status": "Supported with scaffolds",
+    "title": "Real-to-generated percept transfer",
+    "result": "Real-only arbitrary response remapping transferred to generated percepts in four implementations. Approach A: 82.66% generated vs 25.54% cut; state-reset 84.21%. Content substitution redirects responses. Supplied feedback and triggered generation.",
+    "pack": {
+      "path": "research/data/f-10-release.zip",
+      "files": 111,
+      "omitted": 68,
+      "bytes": 1169711
+    },
+    "figures": [
+      "research/figures/ARTC_percept_transfer.png"
+    ]
+  },
+  {
+    "id": "F-11",
+    "theme": "Internal perception",
+    "status": "Mixed",
+    "title": "Physical affordances in generated perception",
+    "result": "Held nonblocked transformations: 93.76% correct action from generated input vs 28.75% cut. Exact multi-property prediction and blocked actions were weaker; object factorization supplied.",
+    "pack": {
+      "path": "research/data/f-11-release.zip",
+      "files": 134,
+      "omitted": 100,
+      "bytes": 1042818
+    },
+    "figures": [
+      "research/figures/ARTC_affordance_transfer.png"
+    ]
+  },
+  {
+    "id": "F-12",
+    "theme": "Internal perception",
+    "status": "Mixed",
+    "title": "When imagining is useful",
+    "result": "Conditional cost-adjusted benefit over physical inquiry (+0.126 net reward) in one action-gated forked latch. A simpler factored value strategy can outperform imagination.",
+    "pack": {
+      "path": "research/data/f-12-release.zip",
+      "files": 110,
+      "omitted": 65,
+      "bytes": 634331
+    },
+    "figures": [
+      "research/figures/ARTC_imagination_utility.png"
+    ]
+  },
+  {
+    "id": "F-13",
+    "theme": "Internal perception",
+    "status": "Mixed",
+    "title": "Autonomous elementary imagined sequences",
+    "result": "46.3% exact physical goal vs 18.8% reactive and 18.7% feedback cut. Complete multiple alternatives rare; direct value learners outperform imagination in small stationary tasks.",
+    "pack": {
+      "path": "research/data/f-13-release.zip",
+      "files": 124,
+      "omitted": 118,
+      "bytes": 932867
+    },
+    "figures": [
+      "research/figures/ARTC_autonomous_imagination.png"
+    ]
+  },
+  {
+    "id": "F-14",
+    "theme": "Internal perception",
+    "status": "Mixed",
+    "title": "Emergence of comparison",
+    "result": "Bidirectional effects of changing candidate content in one learned policy, but stronger relative-ranking criterion mostly failed. Not general deliberative planning.",
+    "pack": {
+      "path": "research/data/f-14-release.zip",
+      "files": 173,
+      "omitted": 289,
+      "bytes": 1208584
+    },
+    "figures": [
+      "research/figures/ARTC_emergent_comparison.png"
+    ]
+  },
+  {
+    "id": "S-01",
+    "theme": "Spatial reasoning",
+    "status": "Mixed",
+    "title": "Optional perceptual return pathways",
+    "result": "Allowed feedback connections grew through local learning in four designs. Two navigation benefits, two nulls; no proof of spontaneously inventing the pathway substrate.",
+    "pack": {
+      "path": "research/data/s-01-release.zip",
+      "files": 110,
+      "omitted": 74,
+      "bytes": 1018598
+    },
+    "figures": [
+      "research/figures/ARTC_spatial_generalization.png"
+    ]
+  },
+  {
+    "id": "S-02",
+    "theme": "Spatial reasoning",
+    "status": "Mixed",
+    "title": "Novel trajectories",
+    "result": "Factorized unseen-state design reached 90.3% vs 18.2% feedback hold. Direct one-step control was 82.4% and cheaper; sensor factorization and residual carry supplied.",
+    "pack": {
+      "path": "research/data/s-02-release.zip",
+      "files": 104,
+      "omitted": 75,
+      "bytes": 918942
+    },
+    "figures": [
+      "research/figures/ARTC_novel_trajectories.png"
+    ]
+  },
+  {
+    "id": "S-03",
+    "theme": "Spatial reasoning",
+    "status": "Supported with scaffolds",
+    "title": "Continuous spatial generalization",
+    "result": "Actual-only exploration and a supplied goal image/readout supported new visual targets on new surfaces. Long range remained weak; no imagined rollout required.",
+    "pack": {
+      "path": "research/data/s-03-release.zip",
+      "files": 137,
+      "omitted": 64,
+      "bytes": 1261054
+    },
+    "figures": [
+      "research/figures/ARTC_continuous_spatial_generalization.png"
+    ]
+  },
+  {
+    "id": "S-04",
+    "theme": "Spatial reasoning",
+    "status": "Mixed",
+    "title": "Learning to use goal cues",
+    "result": "Local reward recruited goal-cued behavior rather than a prescribed match-to-action rule. Random features sometimes matched it; true detours remained weak.",
+    "pack": {
+      "path": "research/data/s-04-release.zip",
+      "files": 152,
+      "omitted": 99,
+      "bytes": 1555670
+    },
+    "figures": []
+  },
+  {
+    "id": "S-05",
+    "theme": "Spatial reasoning",
+    "status": "Mixed",
+    "title": "Meaning from earlier sensory history",
+    "result": "An earlier ordinary cue changed behavior after it vanished; 73.3% versus 32.0% cue-blind in held appearance-pair outcome valuation. Persistent mixed features supplied.",
+    "pack": {
+      "path": "research/data/s-05-release.zip",
+      "files": 181,
+      "omitted": 77,
+      "bytes": 1366063
+    },
+    "figures": [
+      "research/figures/ARTC_emergent_goal_cues.png"
+    ]
+  },
+  {
+    "id": "S-06",
+    "theme": "Spatial reasoning",
+    "status": "Supported with scaffolds",
+    "title": "Tolman-style latent learning",
+    "result": "Reward-free exploration, then actual first reward: 95.8% arrival vs 33.9% naive and 28.9% random in featured cohort. Prior local transitions experienced; exact closed-corridor transfer collapsed.",
+    "pack": {
+      "path": "research/data/s-06-release.zip",
+      "files": 192,
+      "omitted": 95,
+      "bytes": 1474230
+    },
+    "figures": [
+      "research/figures/ARTC_Tolman_latent_learning.png"
+    ]
+  },
+  {
+    "id": "S-07",
+    "theme": "Spatial reasoning",
+    "status": "Mixed",
+    "title": "Novel detours",
+    "result": "Temporary local fatigue rescued affected-start detours (1.8% frozen to 47.0% adaptive in one implementation); shortest detours rare. Inhibition supplied.",
+    "pack": {
+      "path": "research/data/s-07-release.zip",
+      "files": 83,
+      "omitted": 76,
+      "bytes": 867944
+    },
+    "figures": [
+      "research/figures/ARTC_detour.png"
+    ]
+  },
+  {
+    "id": "S-07b",
+    "theme": "Spatial reasoning",
+    "status": "Mixed",
+    "title": "Emergent inhibition",
+    "result": "Generic recurrent evolution increased detour success from 0.86% to 41.69%; local novelty plasticity also learned useful suppression. Alternative architectures failed.",
+    "pack": {
+      "path": "research/data/s-07b-release.zip",
+      "files": 127,
+      "omitted": 92,
+      "bytes": 1597723
+    },
+    "figures": [
+      "research/figures/ARTC_emergent_inhibition.png"
+    ]
+  },
+  {
+    "id": "S-07c",
+    "theme": "Spatial reasoning",
+    "status": "Supported with scaffolds",
+    "title": "Decoding is not a mechanism",
+    "result": "Coordinates decoded from evolved network activity, but simple observer fading sensory history decoded as well or better. Held-location R² skill .697 versus .732 trace; no coordinate-based controller.",
+    "pack": {
+      "path": "research/data/s-07c-release.zip",
+      "files": 13,
+      "omitted": 258,
+      "bytes": 843784
+    },
+    "figures": []
+  },
+  {
+    "id": "S-08a",
+    "theme": "Spatial reasoning",
+    "status": "Mixed",
+    "title": "Egocentric vision and continuous movement",
+    "result": "Local visual dynamics transferred into new scenes and goal homing with supplied goal image. Food-only local learning improved goal arrival; general detours not established.",
+    "pack": {
+      "path": "research/data/s-08a-release.zip",
+      "files": 99,
+      "omitted": 55,
+      "bytes": 1647867
+    },
+    "figures": [
+      "research/figures/ARTC_egocentric_camera_example.png",
+      "research/figures/ARTC_egocentric_results.png"
+    ]
+  },
+  {
+    "id": "S-08b",
+    "theme": "Spatial reasoning",
+    "status": "Mixed",
+    "title": "Visual memory and detours",
+    "result": "Learned visual-history effects through occlusion, order and blackout. Supplied feedback/comparator and several constrained motion assumptions; free-steering pilot null.",
+    "pack": {
+      "path": "research/data/s-08b-release.zip",
+      "files": 80,
+      "omitted": 68,
+      "bytes": 1476341
+    },
+    "figures": [
+      "research/figures/ARTC_blind_perception_example.png",
+      "research/figures/ARTC_visual_detour_paths.png",
+      "research/figures/ARTC_visual_memory_results.png"
+    ]
+  },
+  {
+    "id": "S-08c",
+    "theme": "Spatial reasoning",
+    "status": "Mixed",
+    "title": "Actual reward revaluation and new routes",
+    "result": "Shifted gap: frozen retinal predictor 24.77% vs 18.00% discovery-only and 11.11% random. Actual reward reassignment redirected behavior; limited geometry changes.",
+    "pack": {
+      "path": "research/data/s-08c-release.zip",
+      "files": 142,
+      "omitted": 124,
+      "bytes": 1717063
+    },
+    "figures": [
+      "research/figures/ARTC_Tolman_detour_paths.png",
+      "research/figures/ARTC_Tolman_detour_results.png"
+    ]
+  },
+  {
+    "id": "S-08d",
+    "theme": "Spatial reasoning",
+    "status": "Supported with scaffolds",
+    "title": "Prospective choice before target visibility",
+    "result": "Frozen first-gate accuracy 98.83% in best branch; matched discovery-only ~50%. Response reverses after alternate reward, but supplied history/propagation and single fork.",
+    "pack": {
+      "path": "research/data/s-08d-release.zip",
+      "files": 134,
+      "omitted": 137,
+      "bytes": 1575097
+    },
+    "figures": [
+      "research/figures/ARTC_prospective_detour_results.png",
+      "research/figures/ARTC_prospective_detour_setup.png"
+    ]
+  },
+  {
+    "id": "S-08e",
+    "theme": "Spatial reasoning",
+    "status": "Mixed",
+    "title": "Ambiguous visual history and detours",
+    "result": "Fixed heading 96.88% shifted vs 48.14% reactive; opposite order cue succeeds. Unrestricted rotation weak/null; no explicit map or route search.",
+    "pack": {
+      "path": "research/data/s-08e-release.zip",
+      "files": 79,
+      "omitted": 69,
+      "bytes": 1026095
+    },
+    "figures": [
+      "research/figures/ARTC_ambiguous_detour_paths.png",
+      "research/figures/ARTC_ambiguous_detour_results.png"
+    ]
+  },
+  {
+    "id": "S-08f",
+    "theme": "Spatial reasoning",
+    "status": "Null",
+    "title": "Freely rotating recurrent integration",
+    "result": "Free rotation breaks prospective reward/history choice despite learned visual predictions and decodable history. Fixed-heading scaffold recovers 98.61% shifted vs 21.18% unrestricted.",
+    "pack": {
+      "path": "research/data/s-08f-release.zip",
+      "files": 166,
+      "omitted": 139,
+      "bytes": 1657962
+    },
+    "figures": [
+      "research/figures/ARTC_recurrent_rotation_components.png",
+      "research/figures/ARTC_recurrent_rotation_results.png"
+    ]
+  },
+  {
+    "id": "S-08g",
+    "theme": "Spatial reasoning",
+    "status": "Mixed",
+    "title": "Rotational freedom",
+    "result": "Shifted success 98.51% at ±10.6°, 93.45% at ±21.2°, 23.81% unrestricted. Two-heading 180° reversals retain 97.40%; camera-only control isolates visual variability.",
+    "pack": {
+      "path": "research/data/s-08g-release.zip",
+      "files": 263,
+      "omitted": 300,
+      "bytes": 802181
+    },
+    "figures": [
+      "research/figures/ARTC_rotation_freedom.png"
+    ]
+  },
+  {
+    "id": "S-09",
+    "theme": "Development",
+    "status": "Supported with scaffolds",
+    "title": "Continuous optic-flow acquisition",
+    "result": "Across four local learners, held intermediate rotation improves next-frame MSE 51.64–86.21% over persistence. Novel joint movements improve 39.4–74.43%. Recursive generation useful to 16 steps; no exact closure.",
+    "pack": {
+      "path": "research/data/s-09-release.zip",
+      "files": 97,
+      "omitted": 278,
+      "bytes": 1764110
+    },
+    "figures": [
+      "research/figures/ARTC_optic_flow_results.png",
+      "research/figures/ARTC_optic_flow_sequences.png"
+    ]
+  },
+  {
+    "id": "S-10a",
+    "theme": "Development",
+    "status": "Mixed",
+    "title": "Evolution of spontaneous movement",
+    "result": "Selection for later visual goal choice enriches rhythmicity (.749 vs .267 neutral) and skill (74.9% vs 40.0%). Matching motor-command distributions while shuffling time destroys rhythms but preserves current skill.",
+    "pack": {
+      "path": "research/data/s-10a-release.zip",
+      "files": 249,
+      "omitted": 188,
+      "bytes": 1720777
+    },
+    "figures": [
+      "research/figures/ARTC_evolved_toddling.png"
+    ]
+  },
+  {
+    "id": "C-01",
+    "theme": "Development",
+    "status": "Supported with scaffolds",
+    "title": "Relearning a changed body",
+    "result": "After actuator rotation and increased inertia, 64k further unguided moves restore goal contact to 96.9% at short distance vs stale 1.7%, shuffled 9.3%. Goal image and readout supplied.",
+    "pack": null,
+    "figures": []
+  },
+  {
+    "id": "C-02a",
+    "theme": "Development",
+    "status": "Mixed",
+    "title": "Continual adaptation in a living world",
+    "result": "Pretrained creatures continuing local learning gained +215.64 net energy/1k ticks over naïve online learners in novel worlds. Reactive/fixed-feature arms also succeed; play-specific and structural generalization not established.",
+    "pack": null,
+    "figures": []
+  }
+]

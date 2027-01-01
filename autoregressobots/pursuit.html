@@ -1,0 +1,46 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Evolution of pursuit · MPCR Lab</title><link rel="stylesheet" href="style.css"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="brand.css"><link rel="canonical" href="https://mpcrlab.com/autoregressobots/pursuit.html"></head>
+<body><header><div class="wrap top"><a class="mpcr" href="https://mpcrlab.com/"><img src="mpcr-white.svg" alt="MPCR Lab" width="860" height="275"><span>Machine Perception and Cognitive Robotics Laboratory</span></a><nav><a href="#results">Results</a><a href="#methods">Methods</a><a href="./">All experiments</a></nav></div></header>
+<main class="wrap"><div class="intro"><div><div class="eyebrow">Artificial life &nbsp; / &nbsp; Competitive evolution</div><h1>The evolution of pursuit</h1></div><p>Does an evolving opponent make memory more valuable? Start with two populations of reactive creatures and watch their circuits evolve.</p></div>
+<div class="stage"><section class="panel tank"><div class="bar"><span class="tag" id="status">LIVE</span><b id="gen">Generation 0</b><span id="event"></span></div>
+<canvas id="sea" width="900" height="900" aria-label="A predator hunts one prey in a continuous arena with wraparound edges."></canvas>
+<div class="legend"><span><i></i>Predator</span><span><i></i>Prey</span><span id="food"><i></i>Food</span></div>
+<div class="playrow"><button id="play">Pause</button><button id="replay">Replay chase</button><select id="speed" aria-label="Speed"><option value="25">½ speed</option><option value="50" selected>1× speed</option><option value="150">3× speed</option><option value="500">10× speed</option></select></div>
+</section>
+<aside class="panel"><div class="row"><h2>Experiment</h2><button id="reset">Restart</button></div>
+<label for="type">Environment</label><select id="type"><option value="duel">Coevolving predator and prey</option><option value="still">Stationary target</option><option value="random">Wandering target</option><option value="fixed">Fixed escape reflex</option><option value="reactive">Coevolution · reactive only</option></select>
+<div class="row"><label for="seed">Evolution seed</label><select id="seed"></select></div>
+<div class="row"><label for="range">Generation</label><output id="count">0 / 100</output></div>
+<input type="range" min="0" max="100" value="0" id="range">
+<div class="row skips"><button id="back">Previous</button><button id="forward">Next</button><button id="end">Skip to 100</button></div>
+<hr><h2>Population history</h2>
+<select id="metric" aria-label="Chart measure"><option value="keep">Mean activity retained per tick</option><option value="edges">Mean feedback links per creature</option><option value="units">Mean units per creature</option><option value="rate">Captures in 64 selection trials</option></select>
+<canvas id="plot" width="660" height="196" aria-label="Population means across generations"></canvas><div class="row numbers"><b id="pred"></b><b id="prey"></b></div>
+<hr><h2>Test the same chase</h2><select id="cut" aria-label="Disable memory"><option value="0">Keep both circuits intact</option><option value="1">Disable predator memory</option><option id="preyCut" value="2">Disable prey memory</option><option id="bothCut" value="3">Disable both</option></select>
+<p id="comparison" aria-live="polite"></p><button id="scene">Change starting positions</button></aside></div>
+<p class="note">Each chase shows the two highest-scoring individuals of that generation in a separate test arena. The slider reruns evolution from the selected seed. Changing memory only affects the replay.</p>
+<article id="results"><div class="eyebrow">First experiment &nbsp; / &nbsp; 12 evolutionary runs per condition</div><h2>Did memory help?</h2><p id="resultText">These are predator capture rates. At generation 100 we replayed the same 48 starting positions for each pair. We then turned off the predator’s activity retention and recurrent input together. For the current-only test we retained the feedback circuitry but cleared all previous activity at every step and ran 12 updates on the same input.</p>
+<table><thead><tr><th>Target</th><th>Intact</th><th>No feedback</th><th>Current only</th></tr></thead><tbody>
+<tr><td>Coevolving prey</td><td>74.5%</td><td>35.8%</td><td>69.1%</td></tr>
+<tr><td>Stationary</td><td>97.4%</td><td>54.5%</td><td>97.6%</td></tr>
+<tr><td>Wandering</td><td>93.2%</td><td>57.5%</td><td>93.4%</td></tr>
+<tr><td>Fixed escape reflex</td><td>97.6%</td><td>92.4%</td><td>97.6%</td></tr></tbody></table>
+<p><strong>Predators evolved a dependence on feedback.</strong> Removing only the previous activation retained by each predator unit left capture at 73.8%. Removing only the recurrent links reduced it to 33.9%. The effect varied widely between runs.</p>
+<p><strong>Did the predator need the past?</strong> We cleared the predator’s state every tick and let its circuit process the current sensor readings 12 times before moving. Capture recovered to 69.1%. The 5.4 percentage point gap is smaller than its standard error of 6.7 points across 12 runs. This suggests feedback helps compute a steering response from current input. Some of the apparent memory benefit may come from that computation.</p>
+<p>Predators evolved separately with memory disabled from birth caught 75.2% of the same coevolved prey in matched tests. They also had fewer available units. These results leave open whether an adapting opponent specifically favors memory. Even a stationary target showed a large drop when we removed feedback.</p></article>
+<article id="methods"><div class="eyebrow">Inside the experiment</div><h2>How a generation works</h2>
+<p>Sixteen predators start with two motor units each. In the coevolution setting, sixteen prey start the same way. Each motor reads two continuous signals. Predators sense prey. Prey sense food mixed with a negative signal from the predator. No creature receives coordinates or a target heading.</p>
+<p>The difference between the two outputs turns the body. Their sum changes forward speed. A chase ends on contact or after 260 ticks. Creatures crossing one edge reappear on the opposite side.</p>
+<p>Each individual gets four encounters. Predators score for closing distance and capturing prey quickly. Prey score for surviving and eating. Units, feedback links and activity incur small costs. Two individuals survive unchanged. The other fourteen descend from the top five, with random changes to weights, bias, retention, feedback and circuit size. The limit is six units. There is no within-lifetime learning in this experiment.</p>
+<details><summary>What does memory off mean?</summary><p>Each unit retains a fraction of its prior activity and blends in a new response to its sensors and at most one recurrent input. Both mechanisms start at zero. Switching them off immediately changes the controller’s input–output mapping. An evolved feedback loop can also help with steering a static target. A drop in performance alone cannot demonstrate prediction.</p></details>
+<details><summary>Download data and reproduce the analysis</summary><p>Each row covers one generation and one seed. Retention, links and size are population means. Capture rates use the generation’s highest scoring individuals. In the three single-population conditions the target has no evolving circuit. Ignore its columns. Fixed and wandering targets have prescribed movement, so the four tasks differ in difficulty.</p><p id="links"></p><a href="experiment.zip" download>Download code and data</a></details>
+<details><summary>Earlier research</summary>
+<p><a href="https://www.primalpoly.com/all-publications-by-topic">Cliff &amp; Miller (1996)</a> evolved pursuit and evasion in competing populations. Their <a href="https://static1.squarespace.com/static/58e2a71bf7e0ab3ba886cea3/t/58f1465ddb29d67bb27b043a/1492207203349/2006%2Bvisualizing%2Bcoevolution.pdf">later work on visualizing coevolution</a> describes how to compare populations across generations.</p>
+<p><a href="https://infoscience.epfl.ch/entities/publication/da062eb7-bf84-4ea3-897f-d03c9716345c">Floreano &amp; Nolfi (1997)</a> investigated competing predator and prey robots. <a href="https://pubmed.ncbi.nlm.nih.gov/11244562/">Emergence of memory-driven command neurons in evolved artificial agents</a> explores the effect of sensory information on the evolution of memory.</p></details>
+</article>
+<article id="more"><div class="eyebrow"><a href="./">All experiments</a></div><h2>Explore the other simulations</h2><div class="cards">
+<a href="steering.html"><b>Learning to steer</b>Reverse a forager’s motors and compare it with a frozen copy.</a>
+<a href="trace.html"><b>A fading trace</b>Watch a catcher respond when its sensor returns to zero.</a>
+<a href="movement.html"><b>Movement and memory</b>Follow a forager or swap a circuit’s motor traces.</a>
+</div></article>
+<footer>MPCR Lab &nbsp; / &nbsp; Autoregressobots &nbsp; / &nbsp; Exploratory simulations</footer></main>
+<script src="evolve.js"></script><script src="lab.js"></script></body></html>

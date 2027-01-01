@@ -62,9 +62,9 @@ images:
 <div class="uk-card uk-card-default uk-card-body uk-margin-large-bottom" style="border-radius:8px;border-left:4px solid #003366;">
   <h2 class="article-title-font uk-margin-small-bottom">Autoregressobots: Autoregressive Cognition Theory</h2>
   <p>Explore Elan Barenholtz's research program on cognition as continuous generation, using locally learning embodied agents. The research preview includes the theoretical framework, interactive visualizations of recorded simulations, experimental controls, and downloadable code and data.</p>
-  <a href="https://autoregressive-behavior-lab.hushed-boar-3767.chatgpt.site/" class="uk-button uk-button-primary">Explore the research</a>
-  <a href="https://autoregressive-behavior-lab.hushed-boar-3767.chatgpt.site/watch.html" class="uk-button uk-button-text uk-margin-small-left">Watch the agents learn</a>
-  <a href="https://elanbarenholtz.substack.com/p/beyond-prediction-reconceptualizing" class="uk-button uk-button-text uk-margin-small-left">Read the broader theory</a>
+  <a href="https://mpcrlab.com/autoregressobots/" class="uk-button uk-button-primary">Explore the research</a>
+  <a href="https://mpcrlab.com/autoregressobots/watch.html" class="uk-button uk-button-text uk-margin-small-left">Watch the agents learn</a>
+  <a href="https://www.barenholtz.ai/autoregressive-theory" class="uk-button uk-button-text uk-margin-small-left">Read the broader theory</a>
 </div>
 
 <!-- ── Research Areas ── -->

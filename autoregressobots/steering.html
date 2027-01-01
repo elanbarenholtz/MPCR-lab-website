@@ -1,0 +1,137 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Learning to steer · MPCR Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e34;background:#f6f6ef;font:16px/1.5 system-ui}main{max-width:880px;margin:auto;padding:22px 14px}canvas{display:block;width:100%;border-radius:12px}nav{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}button,select{font:600 14px system-ui;background:white;border:1px solid #aac1bc;border-radius:7px;padding:9px;color:#163b3c}button:first-of-type{background:#125652;color:white;min-width:75px}input{width:100%;accent-color:#08796c;margin:12px 0}p{max-width:760px}summary{font-weight:bold;cursor:pointer}small{color:#486263}button{cursor:pointer}
+</style><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="brand.css"><div class="mpcrbar"><a class="mpcr" href="https://mpcrlab.com/"><img src="mpcr.svg" alt="MPCR Lab" width="7590" height="2753"><span>Machine Perception and Cognitive Robotics Laboratory</span></a><a href="./">← All experiments</a></div>
+<main><canvas id="view" width="1080" height="1060" aria-label="Two foragers under the same motor reversals with energy bars and a chart of their learned steering weights"></canvas>
+<input type=range min=0 max=4500 value=0 id="seek" aria-label="Simulation tick">
+<nav><button id="go">Pause</button><button id="restart">Replay</button><button id="flip">First reversal</button><button id="next">New world</button><select id="speed" aria-label="Playback rate"><option value="30">¼× speed</option><option value="120" selected>1× speed</option><option value="360">3× speed</option></select></nav>
+<p>Both creatures learn until the first reversal. Then the right creature keeps its last steering weight. Watch the left creature change the sign of its weight twice. Gold patches contain food. Their centers brighten as they replenish. Crossing an edge brings the creature back on the opposite side.</p>
+<details><summary>What does it learn?</summary><p>Each creature has two chemical probes, a built-in forward drive and small random turns. A turn leaves a brief trace. When the scent gets stronger, the learning rule reinforces the association between that turn and the preceding left–right scent difference. A weaker scent has the opposite effect. The creature never reads the motor polarity or the location of food. The dashed line shows the effective steering sign for the observer.</p><p>The world changes how wheel commands turn the body. The frozen creature still moves and senses normally. Its trail ends at starvation. Each replay is generated locally from a seed, with separate copies of the same food field. The default speed is 120 ticks per second.</p></details></main>
+<script>
+function randomStream(seed){
+  let s=seed|0; return ()=>{s=(Math.imul(s,1664525)+1013904223)|0;return (s>>>0)/4294967296}
+}
+const clip=x=>Math.min(1,Math.max(-1,x)), wrap=x=>x-Math.floor(x), diff=x=>x-Math.round(x)
+class Animal{
+ constructor(seed,mode='learn',lock=1500){
+  const rnd=randomStream(seed*137413+124)
+  this.food=Array.from({length:7},()=>({x:rnd(),y:rnd(),dx:(rnd()-.5)*.0015,dy:(rnd()-.5)*.0015,q:.22}))
+  this.x=this.y=.5;this.a=rnd()*Math.PI*2; this.rnd=randomStream(seed*92831+21731)
+  this.lock=lock;this.alt=randomStream(seed*18373+4321);this.w=0;this.z=0;this.mode=mode;this.t=0;this.e=1;this.gross=0
+ }
+ sample(side){
+  const x=this.x+.04*Math.cos(this.a)-side*.025*Math.sin(this.a), y=this.y+.04*Math.sin(this.a)+side*.025*Math.cos(this.a)
+  let s=0
+  for(const f of this.food){s+=Math.exp(-(diff(x-f.x)**2+diff(y-f.y)**2)/.02)*f.q/.22}
+  return Math.tanh(s)
+ }
+ step(polarity=1){
+  if(this.e<=0)return
+  const L=this.sample(1), R=this.sample(-1), d=L-R, old=(L+R)/2
+  const kick=this.rnd()<.5?-1:1
+  this.z=.55*this.z+.45*clip(5*this.w*d)
+  const turn=.68*this.z+.32*kick
+  const l=clip(.60-turn),r=clip(.60+turn)
+  this.a+=polarity*.16*(r-l)
+  this.x=wrap(this.x+.004*(l+r)*Math.cos(this.a));this.y=wrap(this.y+.004*(l+r)*Math.sin(this.a))
+  let gain=0
+  for(const f of this.food){
+   f.x=wrap(f.x+f.dx);f.y=wrap(f.y+f.dy)
+   const g=diff(this.x-f.x)**2+diff(this.y-f.y)**2<.045**2?Math.min(.009,f.q):0
+   gain+=g; f.q=Math.min(.22,f.q-g+.00045)
+  }
+  this.gross+=gain;this.e=Math.max(0,Math.min(1,this.e+gain-.001-.00014*(l*l+r*r)))
+  const change=(this.sample(1)+this.sample(-1))/2-old
+  if(this.mode==='learn'||this.mode==='sham'||(this.mode==='freeze'&&this.t<this.lock)){
+    const trace=this.mode==='sham'?(this.alt()<.5?-1:1):kick
+    this.w=clip(this.w + .15*trace*d*change/(.0003+d*d))
+  }
+  this.t++
+ }
+}
+
+const $=id=>document.getElementById(id),g=$('view').getContext('2d')
+const ink='#12363b',mint='#0e7c6d',coral='#b74e37',grey='#4b686c'
+function label(t,x,y,size=22,color=ink,b=500,align='left'){
+ g.fillStyle=color;g.textAlign=align;g.font=b+' '+size+'px Arial';g.fillText(t,x,y)
+}
+function line(x,y,u,v,c,w=1){g.beginPath();g.moveTo(x,y);g.lineTo(u,v);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+function rect(x,y,w,h,c){g.fillStyle=c;g.fillRect(x,y,w,h)}
+function dot(x,y,r,c){g.fillStyle=c;g.beginPath();g.arc(x,y,r,0,7);g.fill()}
+let seed=1001,first,second,sg,agents,hist,t,playing=true
+function reset(n=seed){
+ seed=n; const r=randomStream(seed*308341+5);sg=seed%2?1:-1
+ first=1300+Math.floor(400*r());second=first+1350+Math.floor(300*r())
+ agents=['learn','freeze'].map(m=>new Animal(seed,m,first));hist=[[],[]];t=0
+}
+function direction(t){return sg*(t>=first&&t<second?-1:1)}
+function jump(n){
+ if(n<t)reset()
+ while(t<n){
+  agents.forEach((a,k)=>{if(a.e>0){a.step(direction(t));hist[k].push([a.x,a.y,a.w])}})
+  t++
+ }
+ $('seek').value=t;draw()
+}
+function draw(){
+ rect(0,0,1080,1060,'#f6f6ef')
+ label('AUTOREGRESSIVE BEHAVIORAL SYSTEMS    /    02',28,34,19,mint,700)
+ label('World '+seed+'    •    Tick '+t+' / 4500',1050,34,20,grey,500,'right')
+ label('Learning to steer',28,94,52,ink,700)
+ label(t<first?'Both creatures are learning':t<second?'Motors reversed':'Original response restored',1050,90,27,t<first?mint:coral,700,'right')
+ agents.forEach((a,k)=>{
+ const x=28+524*k,y=169,s=496,c=k?coral:mint,col=k?'#ff9778':'#63edcd'
+ label(k?(t<first?'B    Learning':'B    Weight frozen'):'A    Adaptive',x,148,29,c,700)
+ label(a.e?'Energy '+Math.round(a.e*100)+'%':'Died at '+a.t,x+s,147,23,ink,600,'right')
+ g.save();g.translate(x,y);rect(0,0,s,s,'#102c35');g.beginPath();g.rect(0,0,s,s);g.clip()
+ for(let j=1;j<10;j++){line(j*s/10,0,j*s/10,s,'#1b3a42');line(0,j*s/10,s,j*s/10,'#1b3a42')}
+ for(const f of a.food)for(let i=-1;i<=1;i++)for(let j=-1;j<=1;j++){
+ const u=(f.x+i)*s,v=(1-f.y+j)*s
+ if(u< -80||u>s+80||v< -80||v>s+80)continue
+ g.globalAlpha=.23+.77*f.q/.22
+ const grad=g.createRadialGradient(u,v,0,u,v,78);grad.addColorStop(0,'#ffce5c77');grad.addColorStop(1,'#ffcf5b00')
+ dot(u,v,78,grad);dot(u,v,22,'#ffcc5338');dot(u,v,4+8*f.q/.22,'#ffce66')
+ }
+ const h=hist[k]
+ for(let i=Math.max(1,h.length-230);i<h.length;i++){
+ let p=h[i-1],q=h[i];g.globalAlpha=1-(h.length-i)/240
+ if(Math.abs(p[0]-q[0])<.5&&Math.abs(p[1]-q[1])<.5)line(p[0]*s,(1-p[1])*s,q[0]*s,(1-q[1])*s,col,4)
+ }
+ g.globalAlpha=1
+ if(a.e<=0){rect(0,0,s,s,'#091c28ac');label('Energy depleted',s/2,252,32,'#fff',600,'center')}
+ else{
+ g.translate(s*a.x,s*(1-a.y));g.rotate(-a.a)
+ for(let side of [-1,1]){line(0,0,20,12*side,col,2);dot(20,12*side,4,'white')}
+ dot(0,0,12,col);dot(6,0,4,ink)
+ }
+ g.restore()
+ rect(x,671,s,10,'#dce3df');rect(x,671,s*a.e,10,c)
+ label('Weight  '+(a.w>=0?'+':'')+a.w.toFixed(2),x,717,23,c,700)
+ label('Food  '+a.gross.toFixed(2),x+s,717,22,grey,500,'right')
+ })
+ label('Steering weight',28,782,29,ink,700);label('Dashed line = correct sign',1050,780,21,grey,500,'right')
+ const X=i=>72+965*i/4500,Y=w=>914-w*76
+ rect(X(first),811,X(second)-X(first),202,'#f5e7d9')
+ for(let m of [-1,0,1]){line(72,Y(m),1037,Y(m),'#ccd7d2');label(m>0?'+1':m,55,Y(m)+7,20,grey,500,'right')}
+ g.setLineDash([9,8])
+ for(let [a,b] of [[0,first],[first,second],[second,4500]])line(X(a),Y(direction(a)),X(b),Y(direction(a)),'#708385',3)
+ g.setLineDash([])
+ for(let k of [1,0]){
+ const h=hist[k];if(!h.length)continue
+ g.strokeStyle=k?coral:mint;g.lineWidth=k?5:3.5;g.beginPath()
+ for(let i=0;i<h.length;i+=3)g.lineTo(X(i+1),Y(h[i][2]))
+ g.stroke();dot(X(h.length),Y(h.at(-1)[2]),6,k?coral:mint)
+ }
+ line(X(t),811,X(t),1013,ink,2)
+ for(let i of [0,first,second,4500])label(i,X(i),1040,20,grey,500,'center')
+}
+function play(on){playing=on;$('go').textContent=on?'Pause':'Play'}
+$('go').onclick=()=>{if(t===4500)jump(0);play(!playing)}
+$('restart').onclick=()=>{jump(0);play(true)}
+$('flip').onclick=()=>{jump(first);play(false)}
+$('seek').oninput=e=>{play(false);jump(+e.target.value)}
+$('next').onclick=()=>{reset(seed===1200?1001:seed+1);draw();play(true)}
+let last=0,carry=0
+function frame(ms){if(playing){carry+=Math.min(80,ms-last)*+$('speed').value/1000;let n=Math.floor(carry);carry-=n;if(n)jump(Math.min(4500,t+n));if(t===4500)play(false)}last=ms;requestAnimationFrame(frame)}
+reset();draw();requestAnimationFrame(frame)
+</script></html>
