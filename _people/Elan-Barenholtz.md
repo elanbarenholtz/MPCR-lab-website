@@ -17,6 +17,7 @@ images:
 instagram: ''
 linkedin: https://www.linkedin.com/in/elan-barenholtz/
 permalink: /people/bio/Elan-Barenholtz/
+projects_inline: true
 project_slugs:
 - Visuospatial-Learning-Capabilities-of-LLMs
 - Autoregressobots
@@ -74,6 +75,8 @@ My current research develops a general account of cognition as continuous genera
 The Autoregressobots project tests the framework using embodied agents that learn through local updates and continuous sensorimotor experience. The research program investigates the emergence of functional behavioral units, novel combinations of learned actions, perceptual generalization, spatial reasoning without explicit maps, and internally generated percepts. The site documents exploratory simulations, controls, limitations, and reproducible code and data.
 
 [Explore the research and experiments](https://mpcrlab.com/autoregressobots/) · [Watch the agents learn](https://mpcrlab.com/autoregressobots/watch.html)
+
+{% include person-projects.html title="Current research projects" show_all=true %}
 
 # The Generative Brain
 I write about the broader theoretical ideas and their implications for language, perception, memory, imagination, consciousness, and artificial intelligence in my newsletter, *The Generative Brain*.
