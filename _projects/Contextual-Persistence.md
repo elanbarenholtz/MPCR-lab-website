@@ -3,6 +3,9 @@ title: Long-Range Context in Language
 active: true
 project_leader: Elan-Barenholtz
 description: "Investigating how the influence of earlier linguistic context changes with distance."
+image: /uploads/project-cards/Contextual-Persistence.jpg
+image_alt: "Conceptual illustration of earlier context influencing a target token across multiple sequence distances."
+image_fit: contain
 research_status: Preprint available
 tags:
 - language dynamics

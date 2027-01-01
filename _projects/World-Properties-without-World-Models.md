@@ -3,6 +3,9 @@ title: World Knowledge and Representation in Language Models
 active: true
 project_leader: Elan-Barenholtz
 description: "Testing what language statistics alone can reveal about geography, time, pain, and emotion."
+image: /uploads/project-cards/World-Properties-without-World-Models.jpg
+image_alt: "Conceptual illustration of decoding geographic, temporal and emotional properties from word associations and static vectors."
+image_fit: contain
 research_status: Preprint available
 tags:
 - word embeddings

@@ -3,6 +3,9 @@ title: Narrative Dynamics and Coherence
 active: true
 project_leader: Elan-Barenholtz
 description: "Using LRTIA to measure how earlier language shapes the unfolding trajectory of discourse."
+image: /uploads/project-cards/LRTIA.jpg
+image_alt: "Conceptual illustration of two narrative trajectories following different earlier contexts."
+image_fit: contain
 research_status: Ongoing research
 tags:
 - language dynamics

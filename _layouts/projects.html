@@ -6,7 +6,7 @@ layout: default
         {% if page.image %}
         <div class="uk-text-center">
             <img
-              alt="{{ page.title | escape }}"
+              alt="{{ page.image_alt | default: page.title | escape }}"
               class="uk-width-large"
               src="{{ page.image }}">
         </div>

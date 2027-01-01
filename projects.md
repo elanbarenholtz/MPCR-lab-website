@@ -16,7 +16,7 @@ sidebar: none
       {% if project.image %}
       <div class="uk-card-media-top">
         <a href="{{ card_url | relative_url }}">
-          <img src="{{ project.image }}" alt="{{ project.title }}" style="height:180px;width:100%;object-fit:cover;">
+          <img src="{{ project.image }}" alt="{{ project.image_alt | default: project.title | escape }}" style="height:180px;width:100%;object-fit:{{ project.image_fit | default: 'cover' }};background:#fff;">
         </a>
       </div>
       {% endif %}

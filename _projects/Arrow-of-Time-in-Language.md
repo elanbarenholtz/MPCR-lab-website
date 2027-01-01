@@ -3,6 +3,9 @@ title: Temporal Directionality in Language
 active: true
 project_leader: Elan-Barenholtz
 description: "Investigating whether the statistical structure of language depends on the direction in which it unfolds."
+image: /uploads/project-cards/Arrow-of-Time-in-Language.jpg
+image_alt: "Conceptual illustration of one token sequence read in forward and backward directions."
+image_fit: contain
 research_status: Ongoing research
 tags:
 - sequence learning
