@@ -19,6 +19,11 @@ linkedin: https://www.linkedin.com/in/elan-barenholtz/
 permalink: /people/bio/Elan-Barenholtz/
 project_slugs:
 - Visuospatial-Learning-Capabilities-of-LLMs
+- Autoregressobots
+- LRTIA
+- Arrow-of-Time-in-Language
+- World-Properties-without-World-Models
+- Contextual-Persistence
 redirect_from:
 - /people/Elan-Barenholtz/
 room: Room 212
